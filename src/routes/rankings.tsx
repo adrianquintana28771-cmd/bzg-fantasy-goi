@@ -220,9 +220,10 @@ function UsuariosRanking({ jor }: { jor: JornadaSel }) {
       };
       const [tot, porData, fich] = await Promise.all([supabase.rpc("user_ranking"), fetchPor(), fetchFichas()]);
       if (tot.error) throw tot.error;
-      if (fich.error) throw fich.error;
+      // Fichas require sign-in; anonymous visitors still get totals and per-jornada points.
+      const fichData = fich.error ? [] : (fich.data ?? []);
       const fichasUser: Record<string, Record<number, number>> = {};
-      for (const r of fich.data ?? []) (fichasUser[r.user_id] ??= {})[r.jornada] = Number(r.fichas);
+      for (const r of fichData) (fichasUser[r.user_id] ??= {})[r.jornada] = Number(r.fichas);
       const porUser: Record<string, Record<number, number>> = {};
       for (const r of porData) {
         (porUser[r.user_id] ??= {})[r.jornada] = Number(r.puntos);
