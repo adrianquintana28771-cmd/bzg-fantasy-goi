@@ -240,6 +240,17 @@ function Admin() {
             to="/admin/fotos"
           />
         )}
+        {isSuperAdmin && (
+          <Section
+            icon={Calendar}
+            title={t("Denboraldiak", "Temporadas")}
+            description={t(
+              "Prestatu hurrengo denboraldia: taldez aldatu, altak eta bajak.",
+              "Prepara la temporada siguiente: cambios de equipo, altas y bajas.",
+            )}
+            to="/admin/temporadas"
+          />
+        )}
         {canManageAll && (
           <Section
             icon={Calendar}

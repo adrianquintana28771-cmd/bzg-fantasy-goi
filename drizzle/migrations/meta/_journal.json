@@ -344,6 +344,27 @@
       "when": 1795812727617,
       "tag": "0048_keep_mission_wait_start",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796045656313,
+      "tag": "0049_backup_before_seasons",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796045665681,
+      "tag": "0050_card_rareza_legacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1796045755349,
+      "tag": "0051_multi_season_structure",
+      "breakpoints": true
     }
   ]
 }

@@ -255,20 +255,29 @@ export type Database = {
       }
       club_player_teams: {
         Row: {
+          baja: boolean
           created_at: string
           dorsal: number | null
+          foto_path: string | null
+          nombre_mostrado: string | null
           player_id: string
           team_id: string
         }
         Insert: {
+          baja?: boolean
           created_at?: string
           dorsal?: number | null
+          foto_path?: string | null
+          nombre_mostrado?: string | null
           player_id: string
           team_id: string
         }
         Update: {
+          baja?: boolean
           created_at?: string
           dorsal?: number | null
+          foto_path?: string | null
+          nombre_mostrado?: string | null
           player_id?: string
           team_id?: string
         }
@@ -357,21 +366,27 @@ export type Database = {
       }
       club_seasons: {
         Row: {
+          cerrada_at: string | null
           created_at: string
+          estado: string
           id: string
           is_active: boolean
           nombre: string
           updated_at: string
         }
         Insert: {
+          cerrada_at?: string | null
           created_at?: string
+          estado?: string
           id?: string
           is_active?: boolean
           nombre: string
           updated_at?: string
         }
         Update: {
+          cerrada_at?: string | null
           created_at?: string
+          estado?: string
           id?: string
           is_active?: boolean
           nombre?: string
@@ -528,6 +543,7 @@ export type Database = {
           nombre: string
           numero: number
           player_availability_snapshot: Json | null
+          season_id: string | null
         }
         Insert: {
           availability_captured_at?: string | null
@@ -538,6 +554,7 @@ export type Database = {
           nombre: string
           numero: number
           player_availability_snapshot?: Json | null
+          season_id?: string | null
         }
         Update: {
           availability_captured_at?: string | null
@@ -548,8 +565,17 @@ export type Database = {
           nombre?: string
           numero?: number
           player_availability_snapshot?: Json | null
+          season_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "jornadas_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "club_seasons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       lineups: {
         Row: {
@@ -863,6 +889,7 @@ export type Database = {
           posicion: Database["public"]["Enums"]["plantilla_posicion"]
           rareza: Database["public"]["Enums"]["card_rareza"]
           rating: number
+          season_id: string | null
           team_id: string | null
         }
         Insert: {
@@ -876,6 +903,7 @@ export type Database = {
           posicion: Database["public"]["Enums"]["plantilla_posicion"]
           rareza?: Database["public"]["Enums"]["card_rareza"]
           rating?: number
+          season_id?: string | null
           team_id?: string | null
         }
         Update: {
@@ -889,6 +917,7 @@ export type Database = {
           posicion?: Database["public"]["Enums"]["plantilla_posicion"]
           rareza?: Database["public"]["Enums"]["card_rareza"]
           rating?: number
+          season_id?: string | null
           team_id?: string | null
         }
         Relationships: [
@@ -897,6 +926,13 @@ export type Database = {
             columns: ["club_player_id"]
             isOneToOne: false
             referencedRelation: "club_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "player_pool_season_id_fkey"
+            columns: ["season_id"]
+            isOneToOne: false
+            referencedRelation: "club_seasons"
             referencedColumns: ["id"]
           },
         ]
@@ -1269,6 +1305,8 @@ export type Database = {
       }
     }
     Functions: {
+      admin_activate_season: { Args: never; Returns: undefined }
+      admin_close_season: { Args: never; Returns: undefined }
       admin_create_mission_code: { Args: { _codigo: string }; Returns: string }
       admin_delete_mision: { Args: { _id: string }; Returns: undefined }
       admin_get_sobre_config: {
@@ -1297,6 +1335,7 @@ export type Database = {
           match_id: string
         }[]
       }
+      admin_prepare_next_season: { Args: { _nombre: string }; Returns: string }
       admin_save_mision: {
         Args: {
           _activa: boolean
@@ -1335,6 +1374,16 @@ export type Database = {
       admin_schedule_mission_code: {
         Args: { _codigo: string; _inicio_local: string; _match_id: string }
         Returns: string
+      }
+      admin_set_inscription: {
+        Args: {
+          _baja: boolean
+          _nombre_mostrado?: string
+          _player_id: string
+          _season_id: string
+          _team_id: string
+        }
+        Returns: undefined
       }
       auth_rate_check: {
         Args: { _bucket: string; _max: number; _window_seconds: number }
@@ -1397,6 +1446,44 @@ export type Database = {
         }[]
       }
       recalc_player_stats: { Args: never; Returns: undefined }
+      season_history: {
+        Args: { _season_id: string }
+        Returns: {
+          categoria: Database["public"]["Enums"]["club_categoria"]
+          club_player_id: string
+          dorsal: number
+          es_entrenador: boolean
+          jornada: number
+          nombre: string
+          puntos: number
+          sexo: Database["public"]["Enums"]["club_sexo"]
+          team_id: string
+          team_nombre: string
+        }[]
+      }
+      season_list: {
+        Args: never
+        Returns: {
+          estado: string
+          id: string
+          is_active: boolean
+          nombre: string
+        }[]
+      }
+      season_status: {
+        Args: never
+        Returns: {
+          active_estado: string
+          active_id: string
+          active_nombre: string
+          can_activate: boolean
+          can_close: boolean
+          draft_id: string
+          draft_nombre: string
+          ultima_cerrada: boolean
+          ultima_jornada: number
+        }[]
+      }
       set_player_activo: {
         Args: { _activo: boolean; _player_id: string }
         Returns: undefined
@@ -1443,7 +1530,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user" | "manager" | "super_admin" | "admin_misiones"
-      card_rareza: "normal" | "raro" | "legendario"
+      card_rareza: "normal" | "raro" | "legendario" | "legacy"
       club_categoria: "cadete" | "juvenil" | "senior"
       club_sexo: "masculino" | "femenino"
       plantilla_posicion:
@@ -1584,7 +1671,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user", "manager", "super_admin", "admin_misiones"],
-      card_rareza: ["normal", "raro", "legendario"],
+      card_rareza: ["normal", "raro", "legendario", "legacy"],
       club_categoria: ["cadete", "juvenil", "senior"],
       club_sexo: ["masculino", "femenino"],
       plantilla_posicion: [

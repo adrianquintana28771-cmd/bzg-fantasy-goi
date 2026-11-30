@@ -17,6 +17,7 @@ import { Route as MisionesRouteImport } from './routes/misiones'
 import { Route as PlantillaRouteImport } from './routes/plantilla'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TemporadasRouteImport } from './routes/temporadas'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AdminCodigosRouteImport } from './routes/admin.codigos'
@@ -31,6 +32,7 @@ import { Route as AdminPasswordRouteImport } from './routes/admin.password'
 import { Route as AdminPosicionesRouteImport } from './routes/admin.posiciones'
 import { Route as AdminReglasRouteImport } from './routes/admin.reglas'
 import { Route as AdminSobresRouteImport } from './routes/admin.sobres'
+import { Route as AdminTemporadasRouteImport } from './routes/admin.temporadas'
 import { Route as EquiposIndexRouteImport } from './routes/equipos.index'
 import { Route as EquiposTeamIdRouteImport } from './routes/equipos.$teamId'
 import { Route as JugadoresPlayerIdRouteImport } from './routes/jugadores.$playerId'
@@ -75,6 +77,11 @@ const RankingsRoute = RankingsRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemporadasRoute = TemporadasRouteImport.update({
+  id: '/temporadas',
+  path: '/temporadas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -147,6 +154,11 @@ const AdminSobresRoute = AdminSobresRouteImport.update({
   path: '/admin/sobres',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminTemporadasRoute = AdminTemporadasRouteImport.update({
+  id: '/admin/temporadas',
+  path: '/admin/temporadas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EquiposIndexRoute = EquiposIndexRouteImport.update({
   id: '/equipos/',
   path: '/equipos/',
@@ -183,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/plantilla': typeof PlantillaRoute
   '/rankings': typeof RankingsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/temporadas': typeof TemporadasRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/codigos': typeof AdminCodigosRoute
   '/admin/desempeno': typeof AdminDesempenoRoute
@@ -196,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/admin/posiciones': typeof AdminPosicionesRoute
   '/admin/reglas': typeof AdminReglasRoute
   '/admin/sobres': typeof AdminSobresRoute
+  '/admin/temporadas': typeof AdminTemporadasRoute
   '/equipos/$teamId': typeof EquiposTeamIdRoute
   '/jugadores/$playerId': typeof JugadoresPlayerIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -212,6 +226,7 @@ export interface FileRoutesByTo {
   '/plantilla': typeof PlantillaRoute
   '/rankings': typeof RankingsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/temporadas': typeof TemporadasRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/codigos': typeof AdminCodigosRoute
   '/admin/desempeno': typeof AdminDesempenoRoute
@@ -225,6 +240,7 @@ export interface FileRoutesByTo {
   '/admin/posiciones': typeof AdminPosicionesRoute
   '/admin/reglas': typeof AdminReglasRoute
   '/admin/sobres': typeof AdminSobresRoute
+  '/admin/temporadas': typeof AdminTemporadasRoute
   '/equipos/$teamId': typeof EquiposTeamIdRoute
   '/jugadores/$playerId': typeof JugadoresPlayerIdRoute
   '/admin': typeof AdminIndexRoute
@@ -242,6 +258,7 @@ export interface FileRoutesById {
   '/plantilla': typeof PlantillaRoute
   '/rankings': typeof RankingsRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/temporadas': typeof TemporadasRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/codigos': typeof AdminCodigosRoute
   '/admin/desempeno': typeof AdminDesempenoRoute
@@ -255,6 +272,7 @@ export interface FileRoutesById {
   '/admin/posiciones': typeof AdminPosicionesRoute
   '/admin/reglas': typeof AdminReglasRoute
   '/admin/sobres': typeof AdminSobresRoute
+  '/admin/temporadas': typeof AdminTemporadasRoute
   '/equipos/$teamId': typeof EquiposTeamIdRoute
   '/jugadores/$playerId': typeof JugadoresPlayerIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -273,6 +291,7 @@ export interface FileRouteTypes {
     | '/plantilla'
     | '/rankings'
     | '/reset-password'
+    | '/temporadas'
     | '/admin/auditoria'
     | '/admin/codigos'
     | '/admin/desempeno'
@@ -286,6 +305,7 @@ export interface FileRouteTypes {
     | '/admin/posiciones'
     | '/admin/reglas'
     | '/admin/sobres'
+    | '/admin/temporadas'
     | '/equipos/$teamId'
     | '/jugadores/$playerId'
     | '/admin/'
@@ -302,6 +322,7 @@ export interface FileRouteTypes {
     | '/plantilla'
     | '/rankings'
     | '/reset-password'
+    | '/temporadas'
     | '/admin/auditoria'
     | '/admin/codigos'
     | '/admin/desempeno'
@@ -315,6 +336,7 @@ export interface FileRouteTypes {
     | '/admin/posiciones'
     | '/admin/reglas'
     | '/admin/sobres'
+    | '/admin/temporadas'
     | '/equipos/$teamId'
     | '/jugadores/$playerId'
     | '/admin'
@@ -331,6 +353,7 @@ export interface FileRouteTypes {
     | '/plantilla'
     | '/rankings'
     | '/reset-password'
+    | '/temporadas'
     | '/admin/auditoria'
     | '/admin/codigos'
     | '/admin/desempeno'
@@ -344,6 +367,7 @@ export interface FileRouteTypes {
     | '/admin/posiciones'
     | '/admin/reglas'
     | '/admin/sobres'
+    | '/admin/temporadas'
     | '/equipos/$teamId'
     | '/jugadores/$playerId'
     | '/admin/'
@@ -361,6 +385,7 @@ export interface RootRouteChildren {
   PlantillaRoute: typeof PlantillaRoute
   RankingsRoute: typeof RankingsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TemporadasRoute: typeof TemporadasRoute
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminCodigosRoute: typeof AdminCodigosRoute
   AdminDesempenoRoute: typeof AdminDesempenoRoute
@@ -374,6 +399,7 @@ export interface RootRouteChildren {
   AdminPosicionesRoute: typeof AdminPosicionesRoute
   AdminReglasRoute: typeof AdminReglasRoute
   AdminSobresRoute: typeof AdminSobresRoute
+  AdminTemporadasRoute: typeof AdminTemporadasRoute
   EquiposTeamIdRoute: typeof EquiposTeamIdRoute
   JugadoresPlayerIdRoute: typeof JugadoresPlayerIdRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -438,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/temporadas': {
+      id: '/temporadas'
+      path: '/temporadas'
+      fullPath: '/temporadas'
+      preLoaderRoute: typeof TemporadasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -538,6 +571,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSobresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/temporadas': {
+      id: '/admin/temporadas'
+      path: '/admin/temporadas'
+      fullPath: '/admin/temporadas'
+      preLoaderRoute: typeof AdminTemporadasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/equipos/': {
       id: '/equipos/'
       path: '/equipos'
@@ -585,6 +625,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlantillaRoute: PlantillaRoute,
   RankingsRoute: RankingsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TemporadasRoute: TemporadasRoute,
   AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminCodigosRoute: AdminCodigosRoute,
   AdminDesempenoRoute: AdminDesempenoRoute,
@@ -598,6 +639,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminPosicionesRoute: AdminPosicionesRoute,
   AdminReglasRoute: AdminReglasRoute,
   AdminSobresRoute: AdminSobresRoute,
+  AdminTemporadasRoute: AdminTemporadasRoute,
   EquiposTeamIdRoute: EquiposTeamIdRoute,
   JugadoresPlayerIdRoute: JugadoresPlayerIdRoute,
   AdminIndexRoute: AdminIndexRoute,

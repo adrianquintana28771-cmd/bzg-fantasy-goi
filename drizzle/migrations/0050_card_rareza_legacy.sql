@@ -1,0 +1,1 @@
+ALTER TYPE public.card_rareza ADD VALUE IF NOT EXISTS 'legacy';
