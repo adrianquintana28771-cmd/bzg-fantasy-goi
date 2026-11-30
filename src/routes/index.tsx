@@ -141,7 +141,8 @@ function Home() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("jornadas")
-        .select("numero")
+        .select("numero, club_seasons!inner(is_active)")
+        .eq("club_seasons.is_active", true)
         .eq("is_locked", true)
         .order("numero", { ascending: false });
       if (error) throw error;
@@ -417,7 +418,8 @@ function IdealSeven() {
     queryFn: async () => {
       const { data: j } = await supabase
         .from("jornadas")
-        .select("numero")
+        .select("numero, club_seasons!inner(is_active)")
+        .eq("club_seasons.is_active", true)
         .eq("is_locked", true)
         .eq("is_active", false)
         .order("numero", { ascending: false })

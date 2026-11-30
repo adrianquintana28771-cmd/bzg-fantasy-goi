@@ -19,7 +19,7 @@ export const getTeamPerformance = createServerFn({ method: "GET" })
     });
     const [teams, matches, criteria] = await Promise.all([
       fetchAllRows((from, to) => db.from("club_teams").select("id,nombre,categoria,sexo,season_id,club_seasons!inner(is_active)").eq("club_seasons.is_active", true).order("nombre").range(from, to)),
-      fetchAllRows((from, to) => db.from("club_matches").select("id,team_id,jornada,rival,fecha,hora,competicion").order("jornada").order("fecha").order("id").range(from, to)),
+      fetchAllRows((from, to) => db.from("club_matches").select("id,team_id,jornada,rival,fecha,hora,competicion,club_seasons!inner(is_active)").eq("club_seasons.is_active", true).order("jornada").order("fecha").order("id").range(from, to)),
       fetchAllRows((from, to) => db.from("club_action_types").select("id,nombre,orden,activo").order("orden").order("id").range(from, to)),
     ]);
     const activeTeamIds = new Set(teams.map(t => t.id));

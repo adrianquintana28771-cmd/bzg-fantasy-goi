@@ -26,7 +26,7 @@ function AuditPage() {
   const [rarity, setRarity] = useState('normal');
   const [unexpected, setUnexpected] = useState(false);
   const calendar = useQuery({ queryKey: ['audit-jornadas'], enabled: isSuperAdmin, queryFn: async () => {
-    const { data, error } = await supabase.from('jornadas').select('numero,is_active').order('numero', { ascending: false });
+    const { data, error } = await supabase.from('jornadas').select('numero,is_active, club_seasons!inner(is_active)').eq('club_seasons.is_active', true).order('numero', { ascending: false });
     if (error) throw error;
     return data ?? [];
   } });

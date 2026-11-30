@@ -56,8 +56,9 @@ function Partidos() {
         supabase
           .from("club_matches")
           .select(
-            "id,jornada,rival,fecha,hora,es_local,goles_favor,goles_contra,club_teams(nombre,categoria,sexo)",
+            "id,jornada,rival,fecha,hora,es_local,goles_favor,goles_contra,club_teams(nombre,categoria,sexo),club_seasons!inner(is_active)",
           )
+          .eq("club_seasons.is_active", true)
           .order("jornada")
           .range(from, to),
       );

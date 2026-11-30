@@ -10,7 +10,7 @@ export function useCalendarJornadas() {
   return useQuery({
     queryKey: ["calendar-jornadas"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("jornadas").select("numero").order("numero");
+      const { data, error } = await supabase.from("jornadas").select("numero, club_seasons!inner(is_active)").eq("club_seasons.is_active", true).order("numero");
       if (error) throw error;
       return (data ?? []).map((j) => j.numero);
     },

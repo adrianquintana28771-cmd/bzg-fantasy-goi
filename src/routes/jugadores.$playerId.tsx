@@ -82,7 +82,7 @@ function Jugador() {
       if (!player) return null;
       const [teams, calendar, matches, availabilityHistory] = await Promise.all([
         fetchTeams(),
-        fetchAllRows((from, to) => supabase.from("jornadas").select("numero,is_active,is_locked").order("numero").range(from, to)),
+        fetchAllRows((from, to) => supabase.from("jornadas").select("numero,is_active,is_locked, club_seasons!inner(is_active)").eq("club_seasons.is_active", true).order("numero").range(from, to)),
         player.team_id
           ? fetchAllRows((from, to) => supabase.from("club_matches").select("jornada,rival").eq("team_id", player.team_id ?? "").order("jornada").order("id").range(from, to))
           : Promise.resolve([]),
@@ -105,8 +105,9 @@ function Jugador() {
       if (player.club_player_id) {
         const { data, error } = await supabase
           .from("club_match_actions")
-          .select("cantidad,action_id,match_id,club_matches(jornada),club_action_types(nombre,puntos,orden,activo,tramos)")
-          .eq("player_id", player.club_player_id);
+          .select("cantidad,action_id,match_id,club_matches!inner(jornada,club_seasons!inner(is_active)),club_action_types(nombre,puntos,orden,activo,tramos)")
+          .eq("player_id", player.club_player_id)
+          .eq("club_matches.club_seasons.is_active", true);
         if (error) throw error;
         type Row = {
           cantidad: number;

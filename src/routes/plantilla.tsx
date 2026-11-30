@@ -273,7 +273,8 @@ function Inner({ userId }: { userId: string }) {
     queryFn: async (): Promise<JornadaRow | null> => {
       const { data } = await supabase
         .from("jornadas")
-        .select("*")
+        .select("*, club_seasons!inner(is_active)")
+        .eq("club_seasons.is_active", true)
         .eq("is_active", true)
         .order("numero", { ascending: false })
         .limit(1)
@@ -305,7 +306,8 @@ function Inner({ userId }: { userId: string }) {
       for (let from = 0; ; from += 1000) {
         const { data: page, error } = await supabase
           .from("player_jornada_stats")
-          .select("player_id, puntos, jornada_numero")
+          .select("player_id, puntos, jornada_numero, player_pool!inner(club_seasons!inner(is_active))")
+          .eq("player_pool.club_seasons.is_active", true)
           .order("player_id")
           .order("jornada_numero")
           .range(from, from + 999);
@@ -335,14 +337,15 @@ function Inner({ userId }: { userId: string }) {
       for (let from = 0; ; from += 1000) {
         const { data, error } = await supabase
           .from("player_jornada_stats")
-          .select("player_id, jornada_numero, puntos")
+          .select("player_id, jornada_numero, puntos, player_pool!inner(club_seasons!inner(is_active))")
+          .eq("player_pool.club_seasons.is_active", true)
           .range(from, from + 999);
         if (error) throw error;
         stats.push(...(data ?? []));
         if (!data || data.length < 1000) break;
       }
       const [{ data: lineups }, { data: pool }, { data: frozen }] = await Promise.all([
-        supabase.from("lineups").select("*, jornadas(numero, nombre)").eq("user_id", userId),
+        supabase.from("lineups").select("*, jornadas!inner(numero, nombre, club_seasons!inner(is_active))").eq("user_id", userId).eq("jornadas.club_seasons.is_active", true),
         fetchAllRows((from, to) =>
           supabase.from("player_pool").select("id, nombre, rareza").range(from, to),
         ).then((poolRows) => ({ data: poolRows })),

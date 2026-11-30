@@ -345,7 +345,7 @@ function CloseJornada() {
   const { data: jornada, refetch } = useQuery({
     queryKey: ["admin-jornada-activa"],
     queryFn: async () =>
-      (await supabase.from("jornadas").select("id, numero, is_locked").eq("is_active", true).order("numero").limit(1).maybeSingle()).data,
+      (await supabase.from("jornadas").select("id, numero, is_locked, club_seasons!inner(is_active)").eq("club_seasons.is_active", true).eq("is_active", true).order("numero").limit(1).maybeSingle()).data,
   });
   const lockLineups = async () => {
     if (!jornada || jornada.is_locked) return;

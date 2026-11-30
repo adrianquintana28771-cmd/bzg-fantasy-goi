@@ -124,7 +124,8 @@ export async function fetchJornadaPoints(numero: number, db: Db = supabase) {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db
       .from("player_jornada_stats")
-      .select("puntos, jornada_numero, player_pool(club_player_id)")
+      .select("puntos, jornada_numero, player_pool!inner(club_player_id, club_seasons!inner(is_active))")
+      .eq("player_pool.club_seasons.is_active", true)
       .lte("jornada_numero", numero)
       .order("id")
       .range(from, from + 999);

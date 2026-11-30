@@ -148,7 +148,8 @@ export async function fetchPlayerRanking(): Promise<RankedPlayer[]> {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("player_jornada_stats")
-      .select("player_id,puntos,jornada_numero")
+      .select("player_id,puntos,jornada_numero, player_pool!inner(club_seasons!inner(is_active))")
+      .eq("player_pool.club_seasons.is_active", true)
       .range(from, from + 999);
     if (error) throw error;
     statsRows.push(...(data ?? []));
