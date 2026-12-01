@@ -12,6 +12,7 @@ import {
   FILE_OF,
   RAREZAS,
   TEMPLATE_PATH,
+  TEMPLATE_RAREZAS,
   useCardImages,
   imageFormat,
   preferredImageFile,
@@ -101,7 +102,7 @@ function Fotos() {
     // Nombre de archivo normalizado: sin tildes, mayúsculas ni extensión (común/Comun/rara/legendaria…)
     const key = (n: string) => norm(n.replace(/\.[^.]+$/, "")).replace(/ /g, "_");
     const RZ: Record<string, Rareza> = { comun: "normal", normal: "normal", raro: "raro", rara: "raro", legendario: "legendario", legendaria: "legendario" };
-    const TPL: Record<string, Rareza> = { ficha_comun: "normal", ficha_raro: "raro", ficha_rara: "raro", ficha_legendario: "legendario", ficha_legendaria: "legendario" };
+    const TPL: Record<string, Rareza> = { ficha_comun: "normal", ficha_raro: "raro", ficha_rara: "raro", ficha_legendario: "legendario", ficha_legendaria: "legendario", ficha_legacy: "legacy" };
     for (const file of Array.from(list)) {
       if (!IMG.test(file.name)) continue;
       const parts = (file.webkitRelativePath || file.name).split("/");
@@ -130,7 +131,7 @@ function Fotos() {
     RAREZAS.filter((rz) => e.files[rz] && existing(e.chosen, rz)).map((rz) => `${fullName(byId.get(e.chosen!)!)} · ${FILE_OF[rz]}`),
   );
   const canConfirm = Object.keys(templates).length > 0 || entries.some((e) => e.chosen && Object.keys(e.files).length > 0);
-  const tplReplace = RAREZAS.filter((rz) => templates[rz] && ci.data?.templates[rz]);
+  const tplReplace = TEMPLATE_RAREZAS.filter((rz) => templates[rz] && ci.data?.templates[rz]);
 
   const upload = async (path: string, file: File) => {
     const format = imageFormat(file.name);
@@ -168,13 +169,20 @@ function Fotos() {
     setBusy(true);
     const log: string[] = [];
     let ok = 0, skip = 0, repl = 0, err = 0, jug = 0, ent = 0;
-    for (const rz of RAREZAS) {
+    for (const rz of TEMPLATE_RAREZAS) {
       const f = templates[rz];
       if (!f) continue;
       const format = imageFormat(f.name);
       if (!format) continue;
       const { error } = await upload(TEMPLATE_PATH[rz].replace(/\.png$/, `.${format.extension}`), f);
-      if (error) { err++; log.push(`ERROR plantilla ${FILE_OF[rz]}: ${error.message}`); } else ok++;
+      if (error) { err++; log.push(`ERROR plantilla ${FILE_OF[rz]}: ${error.message}`); continue; }
+      ok++;
+      if (rz === "legacy") {
+        // Activa la rareza legacy: inactivos → legacy, cartas convertidas, sobres con 1% legacy.
+        const { data: n, error: e3 } = await supabase.rpc("admin_activate_legacy");
+        if (e3) { err++; log.push(`ERROR legacy: ${e3.message}`); }
+        else log.push(t(`Legacy aktibatuta: ${n} jokalari`, `Legacy activada: ${n} jugadores/as convertidos`));
+      }
     }
     for (const e of entries) {
       const p = e.chosen ? byId.get(e.chosen) : undefined;
@@ -200,7 +208,7 @@ function Fotos() {
       `${t("Koinzidentziarik gabe", "Sin coincidencia")}: ${entries.filter((e) => !e.chosen && e.candidates.length === 0).length} · ${t("Anbiguoak", "Ambiguas")}: ${entries.filter((e) => !e.chosen && e.candidates.length > 1).length}`,
       ...log,
     ]);
-    qc.invalidateQueries({ queryKey: ["card-images"] });
+    qc.invalidateQueries();
   };
 
   const downloadPending = () => {
@@ -260,7 +268,7 @@ function Fotos() {
       <section className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-card">
         <h2 className="font-display text-2xl">{t("Txantiloiak", "Plantillas")}</h2>
         <div className="mt-2 flex flex-wrap gap-4">
-          {RAREZAS.map((rz) => (
+          {TEMPLATE_RAREZAS.map((rz) => (
             <div key={rz} className="text-center text-xs">
               {ci.data?.templates[rz] ? <img src={ci.data.templates[rz]} alt="" className="h-32 rounded object-contain" /> : <div className="grid h-32 w-24 place-items-center rounded bg-muted">—</div>}
               <div className="mt-1">ficha_{FILE_OF[rz]}</div>
@@ -283,7 +291,7 @@ function Fotos() {
           <>
             {Object.keys(templates).length > 0 && (
               <p className="mt-3 text-sm">
-                {t("Txantiloiak", "Plantillas")}: {RAREZAS.filter((rz) => templates[rz]).map((rz) => `ficha_${FILE_OF[rz]}${tplReplace.includes(rz) ? ` (${t("ordezkatuko da", "se reemplazará")})` : ""}`).join(", ")}
+                {t("Txantiloiak", "Plantillas")}: {TEMPLATE_RAREZAS.filter((rz) => templates[rz]).map((rz) => `ficha_${FILE_OF[rz]}${tplReplace.includes(rz) ? ` (${t("ordezkatuko da", "se reemplazará")})` : ""}`).join(", ")}
               </p>
             )}
             <div className="mt-3 overflow-x-auto">
@@ -330,7 +338,7 @@ function Fotos() {
           <p className="mt-3 text-sm text-destructive">
             {t(
               `${picked} fitxategi, baina baliozko argazkirik ez. Egitura: jugadores/Izena_Abizena/comun.webp`,
-              `${picked} archivos leídos, pero ninguna foto válida. Estructura esperada: jugadores/Nombre_Apellido/comun.webp (raro, legendario) y plantillas/ficha_comun.png…`,
+              `${picked} archivos leídos, pero ninguna foto válida. Estructura esperada: jugadores/Nombre_Apellido/comun.webp (raro, legendario) y plantillas/ficha_comun.png (ficha_raro, ficha_legendario, ficha_legacy)…`,
             )}
           </p>
         )}

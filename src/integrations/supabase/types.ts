@@ -1305,6 +1305,7 @@ export type Database = {
       }
     }
     Functions: {
+      admin_activate_legacy: { Args: never; Returns: number }
       admin_activate_season: { Args: never; Returns: undefined }
       admin_close_season: { Args: never; Returns: undefined }
       admin_create_mission_code: { Args: { _codigo: string }; Returns: string }
@@ -1416,6 +1417,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      legacy_enabled: { Args: never; Returns: boolean }
       mark_tutorial_visto: { Args: never; Returns: undefined }
       open_sobre: {
         Args: { _tipo?: string }

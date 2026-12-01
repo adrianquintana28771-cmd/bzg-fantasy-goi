@@ -50,18 +50,20 @@ export const ESTADO_LABEL: Record<PlayerEstado, string> = {
   no_disponible: "No disponible",
 };
 
-export type Rareza = "normal" | "raro" | "legendario";
+export type Rareza = "normal" | "raro" | "legendario" | "legacy";
 
 export const RAREZA_LABEL: Record<Rareza, string> = {
   normal: "Normal",
   raro: "Raro",
   legendario: "Legendario",
+  legacy: "Legacy",
 };
 
 export const RAREZA_MULT: Record<Rareza, number> = {
   normal: 1,
   raro: 1.3,
   legendario: 1.5,
+  legacy: 2,
 };
 
 export interface Player {
@@ -173,4 +175,5 @@ export const RAREZA_LABEL_EU: Record<Rareza, string> = {
   normal: "Normala",
   raro: "Bitxia",
   legendario: "Legendarioa",
+  legacy: "Legacy",
 };

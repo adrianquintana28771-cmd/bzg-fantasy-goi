@@ -6,16 +6,17 @@ import { PlayerPhotoBackground } from "@/components/player-photo-background";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Posicion = Database["public"]["Enums"]["plantilla_posicion"];
-export type Rareza = "normal" | "raro" | "legendario";
+export type Rareza = "normal" | "raro" | "legendario" | "legacy";
 
 export const MAX_USOS = 3;
 
-export const RAREZA_MULT: Record<Rareza, number> = { normal: 1, raro: 1.3, legendario: 1.5 };
-export const RAREZA_LABEL_ES: Record<Rareza, string> = { normal: "Normal", raro: "Raro", legendario: "Legendario" };
+export const RAREZA_MULT: Record<Rareza, number> = { normal: 1, raro: 1.3, legendario: 1.5, legacy: 2 };
+export const RAREZA_LABEL_ES: Record<Rareza, string> = { normal: "Normal", raro: "Raro", legendario: "Legendario", legacy: "Legacy" };
 export const RAREZA_LABEL_EU: Record<Rareza, string> = {
   normal: "Normala",
   raro: "Bitxia",
   legendario: "Legendarioa",
+  legacy: "Legacy",
 };
 
 export const fmtMult = (m: number) => `×${String(m).replace(".", ",")}`;
@@ -119,7 +120,7 @@ export function EquipoCard({
   const template = images?.templates[pool.rareza];
   const nombre = pool.nombre.trim().split(/\s+/).slice(0, 2).join(" ");
   return (
-    <div className={`relative aspect-[518/763] w-full overflow-hidden [container-type:inline-size] rounded-lg border bg-card ${pool.rareza === "legendario" ? "border-accent ring-2 ring-accent" : pool.rareza === "raro" ? "border-primary ring-2 ring-primary" : "border-border"} text-left text-primary-foreground`}>
+    <div className={`relative aspect-[518/763] w-full overflow-hidden [container-type:inline-size] rounded-lg border bg-card ${pool.rareza === "legacy" ? "border-purple-500 ring-2 ring-purple-500" : pool.rareza === "legendario" ? "border-accent ring-2 ring-accent" : pool.rareza === "raro" ? "border-primary ring-2 ring-primary" : "border-border"} text-left text-primary-foreground`}>
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         {template && (
           <img src={template} decoding="async" alt="" className="absolute -left-[112.4%] top-0 h-full w-[218.3%] max-w-none" />

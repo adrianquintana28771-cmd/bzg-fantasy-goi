@@ -29,7 +29,7 @@ export const Route = createFileRoute("/coleccion")({
   component: Coleccion,
 });
 
-const RZ: Rareza[] = ["normal", "raro", "legendario"];
+const RZ3: Rareza[] = ["normal", "raro", "legendario"];
 type Row = {
   id: string; nombre: string; posicion: Posicion; rareza: Rareza; rating: number; estado: PoolRow["estado"];
   team_id: string | null; club_player_id: string | null;
@@ -48,7 +48,7 @@ function Coleccion() {
     queryFn: () => fetchAllRows((f, to) =>
       supabase.from("player_pool")
         .select("id,nombre,posicion,rareza,rating,estado,team_id,club_player_id,club:club_players!inner(nombre,apellido1,apellido2,dorsal,activo)")
-        .eq("club.activo", true).range(f, to)) as unknown as Promise<Row[]>,
+        .range(f, to)) as unknown as Promise<Row[]>,
   });
   const ownedQ = useQuery({
     queryKey: ["coleccion-owned", user?.id],
@@ -72,11 +72,15 @@ function Coleccion() {
   const genderOptions = (["masculino", "femenino"] as const).filter((g) => allTeams.some((tm) => tm.sexo === g && (!category || tm.categoria === category)));
   useEffect(() => { if (teamId && !teams.some((tm) => tm.id === teamId)) setTeamId(""); }, [category, gender, teamId, teams]);
 
+  // Legacy sólo aparece cuando existe la plantilla ficha_legacy.
+  const legacyOn = !!images.data?.templates.legacy;
+  const RZ: Rareza[] = legacyOn ? [...RZ3, "legacy"] : RZ3;
   const groups = useMemo(() => {
     const teamMap = new Map(allTeams.map((tm) => [tm.id, tm]));
     const m = new Map<string, { key: string; row: Row; cards: Partial<Record<Rareza, Row>> }>();
     for (const r of poolQ.data ?? []) {
       if (!r.team_id || !teamMap.has(r.team_id)) continue;
+      if (r.rareza === "legacy" && !legacyOn) continue;
       const key = `${r.club_player_id ?? r.id}|${r.team_id}`;
       const g = m.get(key) ?? { key, row: r, cards: {} };
       g.cards[r.rareza] = r;
@@ -84,10 +88,11 @@ function Coleccion() {
       m.set(key, g);
     }
     return [...m.values()]
+      .filter((g) => g.row.club?.activo !== false || (legacyOn && g.cards.legacy))
       .map((g) => ({ ...g, team: teamMap.get(g.row.team_id!)! }))
       .filter((g) => (!category || g.team.categoria === category) && (!gender || g.team.sexo === gender) && (!teamId || g.team.id === teamId))
       .sort((a, b) => a.team.nombre.localeCompare(b.team.nombre) || (a.row.club?.dorsal ?? 999) - (b.row.club?.dorsal ?? 999) || a.row.nombre.localeCompare(b.row.nombre));
-  }, [poolQ.data, allTeams, category, gender, teamId]);
+  }, [poolQ.data, allTeams, category, gender, teamId, legacyOn]);
 
   if (loading) return <div className="p-10 text-center text-muted-foreground">{t("Kargatzen…", "Cargando…")}</div>;
   if (!user || isStaff) {
@@ -140,7 +145,7 @@ function Coleccion() {
                 {[c?.nombre ?? g.row.nombre, c?.apellido1, c?.apellido2].filter(Boolean).join(" ")}
               </h2>
               <p className="text-xs text-muted-foreground"><span translate="no">{g.team.nombre}</span>{c?.dorsal != null && ` · #${c.dorsal}`}</p>
-              <div className="mt-2 grid grid-cols-3 gap-2">
+              <div className={`mt-2 grid gap-2 ${legacyOn ? "grid-cols-4" : "grid-cols-3"}`}>
                 {RZ.map((rz) => {
                   const r = g.cards[rz];
                   if (!r || !owned.has(r.id)) {

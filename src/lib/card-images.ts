@@ -6,14 +6,17 @@ import { signCardImagePaths } from "@/lib/card-images.functions";
 import { useAuth } from "@/lib/auth-context";
 
 export const CARD_BUCKET = "player-card-images";
-export type Rareza = "normal" | "raro" | "legendario";
+export type Rareza = "normal" | "raro" | "legendario" | "legacy";
+/** Rarezas con foto propia por jugador; legacy usa la foto común. */
 export const RAREZAS: Rareza[] = ["normal", "raro", "legendario"];
+export const TEMPLATE_RAREZAS: Rareza[] = ["normal", "raro", "legendario", "legacy"];
 /** Nombre de archivo según rareza interna (normal = común). */
-export const FILE_OF: Record<Rareza, string> = { normal: "comun", raro: "raro", legendario: "legendario" };
+export const FILE_OF: Record<Rareza, string> = { normal: "comun", raro: "raro", legendario: "legendario", legacy: "legacy" };
 export const TEMPLATE_PATH: Record<Rareza, string> = {
   normal: "templates/ficha_comun.png",
   raro: "templates/ficha_raro.png",
   legendario: "templates/ficha_legendario.png",
+  legacy: "templates/ficha_legacy.png",
 };
 
 export type CardImages = {
@@ -50,7 +53,7 @@ export async function fetchCardImages(): Promise<CardImages> {
     const formats = [`${base}.webp`, `${base}.png`, `${base}.jpeg`, `${base}.jpg`].filter((path) => present.has(path));
     candidates.set(`${r.player_id}:${rz}`, [...new Set([...formats, r.path])]);
   }
-  const tplCandidates = new Map(RAREZAS.map((rz) => {
+  const tplCandidates = new Map(TEMPLATE_RAREZAS.map((rz) => {
     const base = TEMPLATE_PATH[rz].replace(/\.png$/, "");
     return [rz, [`${base}.webp`, `${base}.png`, `${base}.jpeg`, `${base}.jpg`].filter((path) => present.has(path))] as const;
   }));
@@ -66,7 +69,7 @@ export async function fetchCardImages(): Promise<CardImages> {
     if (urls[0]) (out.photos[r.player_id] ??= {})[r.rareza as Rareza] = urls[0];
     (alternatives[r.player_id] ??= {})[r.rareza as Rareza] = urls;
   }
-  for (const rz of RAREZAS) {
+  for (const rz of TEMPLATE_RAREZAS) {
     const u = (tplCandidates.get(rz) ?? []).map((path) => url.get(path)).find(Boolean);
     if (u) out.templates[rz] = u;
   }
