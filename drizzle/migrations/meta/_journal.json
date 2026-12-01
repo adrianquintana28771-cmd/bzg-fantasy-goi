@@ -379,6 +379,13 @@
       "when": 1796107119024,
       "tag": "0053_legacy_rarity_ready",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1796108085363,
+      "tag": "0054_hide_baja_and_block_staff_packs",
+      "breakpoints": true
     }
   ]
 }
