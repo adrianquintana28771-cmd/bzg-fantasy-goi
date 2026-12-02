@@ -386,6 +386,13 @@
       "when": 1796108085363,
       "tag": "0054_hide_baja_and_block_staff_packs",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1796221419325,
+      "tag": "0055_user_card_history",
+      "breakpoints": true
     }
   ]
 }

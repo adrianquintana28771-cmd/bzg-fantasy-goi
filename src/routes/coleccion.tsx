@@ -54,9 +54,10 @@ function Coleccion() {
     queryKey: ["coleccion-owned", user?.id],
     enabled: !!user && !isStaff,
     queryFn: async () => {
-      const rows = await fetchAllRows((f, to) => supabase.from("user_players").select("player_id").eq("user_id", user!.id).range(f, to));
+      // Histórico permanente: todas las fichas conseguidas desde el día 1, aunque ya se hayan gastado.
+      const rows = await fetchAllRows((f, to) => supabase.from("user_card_history").select("player_id,total").eq("user_id", user!.id).range(f, to));
       const m = new Map<string, number>();
-      for (const r of rows) m.set(r.player_id, (m.get(r.player_id) ?? 0) + 1);
+      for (const r of rows) m.set(r.player_id, r.total);
       return m;
     },
   });

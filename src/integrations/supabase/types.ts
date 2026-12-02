@@ -29,6 +29,7 @@ export type Database = {
           tramos: Json | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -69,6 +70,7 @@ export type Database = {
           player_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           action_id: string
           cantidad?: number
@@ -118,6 +120,7 @@ export type Database = {
           minutos: number | null
           player_id: string
         }
+        ComputedFields: never
         Insert: {
           jugado?: boolean
           match_id: string
@@ -164,6 +167,7 @@ export type Database = {
           team_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           competicion?: string | null
           created_at?: string
@@ -226,6 +230,7 @@ export type Database = {
           player_id: string
           position_id: string
         }
+        ComputedFields: never
         Insert: {
           es_principal?: boolean
           player_id: string
@@ -263,6 +268,7 @@ export type Database = {
           player_id: string
           team_id: string
         }
+        ComputedFields: never
         Insert: {
           baja?: boolean
           created_at?: string
@@ -314,6 +320,7 @@ export type Database = {
           sexo: Database["public"]["Enums"]["club_sexo"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           alias?: string | null
@@ -352,6 +359,7 @@ export type Database = {
           nombre: string
           orden: number
         }
+        ComputedFields: never
         Insert: {
           id: string
           nombre: string
@@ -374,6 +382,7 @@ export type Database = {
           nombre: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cerrada_at?: string | null
           created_at?: string
@@ -404,6 +413,7 @@ export type Database = {
           sexo: Database["public"]["Enums"]["club_sexo"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categoria: Database["public"]["Enums"]["club_categoria"]
           created_at?: string
@@ -440,6 +450,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           show_ideal_seven?: boolean
           show_player_of_week?: boolean
@@ -467,28 +478,29 @@ export type Database = {
       inventory_usage_backup: {
         Row: {
           created_at: string
-          frozen_lineups: Json
-          inventory: Json
-          lineups: Json
-          player_usage: Json
+          frozen_lineups: NonNullable<Json>
+          inventory: NonNullable<Json>
+          lineups: NonNullable<Json>
+          player_usage: NonNullable<Json>
           snapshot_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          frozen_lineups?: Json
-          inventory?: Json
-          lineups?: Json
-          player_usage?: Json
+          frozen_lineups?: NonNullable<Json>
+          inventory?: NonNullable<Json>
+          lineups?: NonNullable<Json>
+          player_usage?: NonNullable<Json>
           snapshot_key: string
           user_id: string
         }
         Update: {
           created_at?: string
-          frozen_lineups?: Json
-          inventory?: Json
-          lineups?: Json
-          player_usage?: Json
+          frozen_lineups?: NonNullable<Json>
+          inventory?: NonNullable<Json>
+          lineups?: NonNullable<Json>
+          player_usage?: NonNullable<Json>
           snapshot_key?: string
           user_id?: string
         }
@@ -502,6 +514,7 @@ export type Database = {
           posicion: Database["public"]["Enums"]["plantilla_posicion"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           jornada_id: string
@@ -545,6 +558,7 @@ export type Database = {
           player_availability_snapshot: Json | null
           season_id: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_captured_at?: string | null
           created_at?: string
@@ -594,6 +608,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           central?: string | null
           created_at?: string
@@ -705,6 +720,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -758,6 +774,7 @@ export type Database = {
           semanal: boolean
           tipo_sobre: string
         }
+        ComputedFields: never
         Insert: {
           activa_desde?: string | null
           caduca_at?: string | null
@@ -772,7 +789,7 @@ export type Database = {
           match_id?: string | null
           nombre: string
           recompensa_sobres?: number
-          requiere_qr?: boolean | null
+          requiere_qr?: never
           semanal?: boolean
           tipo_sobre?: string
         }
@@ -790,7 +807,7 @@ export type Database = {
           match_id?: string | null
           nombre?: string
           recompensa_sobres?: number
-          requiere_qr?: boolean | null
+          requiere_qr?: never
           semanal?: boolean
           tipo_sobre?: string
         }
@@ -813,6 +830,7 @@ export type Database = {
           rareza: Database["public"]["Enums"]["card_rareza"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -849,6 +867,7 @@ export type Database = {
           puntos: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           estado?: Database["public"]["Enums"]["player_estado"]
@@ -892,6 +911,7 @@ export type Database = {
           season_id: string | null
           team_id: string | null
         }
+        ComputedFields: never
         Insert: {
           apellido1?: string | null
           club_player_id?: string | null
@@ -944,6 +964,7 @@ export type Database = {
           player_id: string
           posicion: Database["public"]["Enums"]["plantilla_posicion"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           es_principal?: boolean
@@ -972,6 +993,7 @@ export type Database = {
           user_id: string
           usos_gastados: number
         }
+        ComputedFields: never
         Insert: {
           player_id: string
           user_id: string
@@ -1001,6 +1023,7 @@ export type Database = {
           jornada_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aciertos?: number
           cartas?: string[]
@@ -1043,6 +1066,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           central?: string | null
           created_at?: string
@@ -1151,6 +1175,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           apellido?: string | null
           created_at?: string
@@ -1175,12 +1200,46 @@ export type Database = {
         }
         Relationships: []
       }
+      user_card_history: {
+        Row: {
+          first_at: string
+          last_at: string
+          player_id: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          first_at?: string
+          last_at?: string
+          player_id: string
+          total?: number
+          user_id: string
+        }
+        Update: {
+          first_at?: string
+          last_at?: string
+          player_id?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_card_history_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "player_pool"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_misiones: {
         Row: {
           claimed_at: string
           mision_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           mision_id: string
@@ -1209,6 +1268,7 @@ export type Database = {
           user_id: string
           usos: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           obtained_at?: string
@@ -1240,6 +1300,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1256,21 +1317,22 @@ export type Database = {
       }
       user_wallet: {
         Row: {
-          mision_starts: Json
+          mision_starts: NonNullable<Json>
           sobres: number
           sobres_premium: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          mision_starts?: Json
+          mision_starts?: NonNullable<Json>
           sobres?: number
           sobres_premium?: number
           updated_at?: string
           user_id: string
         }
         Update: {
-          mision_starts?: Json
+          mision_starts?: NonNullable<Json>
           sobres?: number
           sobres_premium?: number
           updated_at?: string
@@ -1286,6 +1348,7 @@ export type Database = {
           player_id: string | null
           puntos: number | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "club_match_actions_match_id_fkey"
@@ -1305,13 +1368,22 @@ export type Database = {
       }
     }
     Functions: {
-      admin_activate_legacy: { Args: never; Returns: number }
-      admin_activate_season: { Args: never; Returns: undefined }
-      admin_close_season: { Args: never; Returns: undefined }
+      admin_activate_legacy: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      admin_activate_season: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      admin_close_season: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       admin_create_mission_code: { Args: { _codigo: string }; Returns: string }
       admin_delete_mision: { Args: { _id: string }; Returns: undefined }
       admin_get_sobre_config: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           pct_legendario: number
           pct_normal: number
@@ -1319,7 +1391,7 @@ export type Database = {
         }[]
       }
       admin_list_mission_codes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           caduca_at: string
           codigo_qr: string
@@ -1327,7 +1399,7 @@ export type Database = {
         }[]
       }
       admin_list_scheduled_mission_codes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           activa_desde: string
           caduca_at: string
@@ -1400,7 +1472,7 @@ export type Database = {
       close_jornada: { Args: { _jornada_id: string }; Returns: undefined }
       dni_exists: { Args: { _dni: string }; Returns: boolean }
       effective_lineup_players: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           jornada_id: string
           numero: number
@@ -1417,8 +1489,11 @@ export type Database = {
         }
         Returns: boolean
       }
-      legacy_enabled: { Args: never; Returns: boolean }
-      mark_tutorial_visto: { Args: never; Returns: undefined }
+      legacy_enabled: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mark_tutorial_visto: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       open_sobre: {
         Args: { _tipo?: string }
         Returns: {
@@ -1447,7 +1522,10 @@ export type Database = {
           rareza: Database["public"]["Enums"]["card_rareza"]
         }[]
       }
-      recalc_player_stats: { Args: never; Returns: undefined }
+      recalc_player_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       season_history: {
         Args: { _season_id: string }
         Returns: {
@@ -1464,7 +1542,7 @@ export type Database = {
         }[]
       }
       season_list: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           estado: string
           id: string
@@ -1473,7 +1551,7 @@ export type Database = {
         }[]
       }
       season_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_estado: string
           active_id: string
@@ -1501,7 +1579,7 @@ export type Database = {
       tramo_pct_pts: { Args: { _pct: number; _tramos: Json }; Returns: number }
       tramo_pts: { Args: { _n: number; _tramos: Json }; Returns: number }
       user_ranking: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           jornadas: number
@@ -1511,7 +1589,7 @@ export type Database = {
         }[]
       }
       user_ranking_by_jornada: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           display_name: string
           jornada: number
@@ -1521,7 +1599,7 @@ export type Database = {
         }[]
       }
       user_ranking_fichas: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           fichas: number
           jornada: number
