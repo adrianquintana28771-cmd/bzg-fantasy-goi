@@ -50,7 +50,7 @@ export function PredictionCourt({
           >
             <div className={`flex flex-col items-center gap-[1cqw] ${onPick && !disabled ? "transition hover:scale-105" : ""}`}>
               <div className="relative">
-              {id && <ChristmasHat className="-top-[6.5cqw] left-1/2 w-[11cqw] -translate-x-[58%]" />}
+              {id && <ChristmasHat className="-top-[8.5cqw] left-1/2 w-[11cqw] -translate-x-[68%]" />}
               <div
                 className={`grid h-[13cqw] w-[13cqw] place-items-center overflow-hidden rounded-full border-2 font-display text-[3.6cqw] shadow-lg ${
                   id ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-white/70 bg-black/30 text-white"
