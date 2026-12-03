@@ -759,7 +759,7 @@ function Inner({ userId }: { userId: string }) {
                   className={`flex flex-col items-center gap-1 ${locked ? "opacity-90" : "transition hover:scale-105"}`}
                 >
                   <div className="relative">
-                  {c && <ChristmasHat className="-top-5 left-1/2 w-12 -translate-x-[40%]" />}
+                  {c && <ChristmasHat className="-top-7 left-1/2 w-12 -translate-x-[58%]" />}
                   <div
                     className={`grid h-14 w-14 place-items-center rounded-full border-2 font-display text-sm shadow-lg ${
                       c
