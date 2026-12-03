@@ -250,7 +250,7 @@ function Jugador() {
               />
             </>
           )}
-          {photo && <ChristmasHat className="left-1/2 -top-[10%] w-[55%] -translate-x-[65%]" />}
+          {photo && <ChristmasHat className="left-1/2 -top-[10%] ml-px w-[55%] -translate-x-[65%]" />}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent p-3">
             <EstadoBadge estado={estado} />
             {dorsal != null && (
