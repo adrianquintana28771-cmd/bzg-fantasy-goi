@@ -22,6 +22,7 @@ import { buildPlayerChartRows, type PlayerChartRow } from "@/lib/player-chart";
 import { useCardImages, usePhotoSource } from "@/lib/card-images";
 import { auditPlayer, type AuditType } from "@/lib/score-audit";
 import { fetchBonusByMatch } from "@/lib/score-audit-data";
+import { ChristmasHat } from "@/components/christmas-hat";
 import { PlayerPhotoBackground } from "@/components/player-photo-background";
 
 const ESTADO_COLOR: Record<PlayerEstado, string> = {
@@ -249,6 +250,7 @@ function Jugador() {
               />
             </>
           )}
+          {photo && <ChristmasHat className="left-1/2 top-0 w-[55%] -translate-x-[45%]" />}
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent p-3">
             <EstadoBadge estado={estado} />
             {dorsal != null && (

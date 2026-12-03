@@ -1,4 +1,5 @@
 import campoAsset from "@/assets/campo-bzg.png.asset.json";
+import { ChristmasHat } from "@/components/christmas-hat";
 import { CardPhoto, POS_SHORT, POS_SHORT_EU, type PoolRow } from "@/components/equipo-card";
 import { useCardImages } from "@/lib/card-images";
 import { PRED_SLOTS, SLOT_LABEL, type PredSlot } from "@/lib/ideal-seven";
@@ -48,6 +49,8 @@ export function PredictionCourt({
             style={{ left: `${x}%`, top: `${y}%` }}
           >
             <div className={`flex flex-col items-center gap-[1cqw] ${onPick && !disabled ? "transition hover:scale-105" : ""}`}>
+              <div className="relative">
+              {id && <ChristmasHat className="-top-[4.5cqw] left-1/2 w-[11cqw] -translate-x-[40%]" />}
               <div
                 className={`grid h-[13cqw] w-[13cqw] place-items-center overflow-hidden rounded-full border-2 font-display text-[3.6cqw] shadow-lg ${
                   id ? "border-primary bg-primary text-primary-foreground" : "border-dashed border-white/70 bg-black/30 text-white"
@@ -59,10 +62,12 @@ export function PredictionCourt({
                     pool={{ club_player_id: id, rareza: "normal" } as unknown as PoolRow}
                     name={names.get(id)}
                     className="h-full w-full rounded-full"
+                    hat={false}
                   />
                 ) : (
                   t(POS_SHORT_EU[slot], POS_SHORT[slot])
                 )}
+              </div>
               </div>
               <div translate={id ? "no" : undefined} className="max-w-[22cqw] truncate rounded bg-black/60 px-[1.5cqw] py-[0.5cqw] text-[2.8cqw] font-semibold text-white">
                 {id ? names.get(id) : t(...SLOT_LABEL[slot])}

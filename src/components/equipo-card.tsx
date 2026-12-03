@@ -3,6 +3,7 @@ import { useDisplayPoints } from "@/hooks/use-display-points";
 import { useT } from "@/lib/i18n";
 import { usePhotoSource, type CardImages } from "@/lib/card-images";
 import { PlayerPhotoBackground } from "@/components/player-photo-background";
+import { ChristmasHat } from "@/components/christmas-hat";
 import type { Database } from "@/integrations/supabase/types";
 
 export type Posicion = Database["public"]["Enums"]["plantilla_posicion"];
@@ -88,17 +89,20 @@ export function CardPhoto({
   images,
   pool,
   name,
+  hat = true,
 }: {
   className?: string;
   images?: CardImages;
   pool?: PoolRow;
   name?: string;
+  hat?: boolean;
 }) {
   const { src, onError } = usePhotoSource(images, pool?.club_player_id, pool?.rareza ?? "normal");
   return (
     <div className={cn("relative overflow-hidden", className)}>
       <PlayerPhotoBackground />
       {src && <img src={src} onError={onError} loading="lazy" decoding="async" alt={name ?? ""} className="relative h-full w-full translate-y-[6%] object-cover object-top" />}
+      {hat && <ChristmasHat className="left-1/2 top-0 w-[70%] -translate-x-[45%]" />}
     </div>
   );
 }

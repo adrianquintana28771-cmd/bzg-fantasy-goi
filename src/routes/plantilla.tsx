@@ -6,6 +6,7 @@ import { Package, Sparkles, X, Lock, Save } from "lucide-react";
 import { toast } from "sonner";
 import { BackButton } from "@/components/back-button";
 import campoAsset from "@/assets/campo-bzg.png.asset.json";
+import { ChristmasHat } from "@/components/christmas-hat";
 import sobreAperturaAsset from "@/assets/animacion_sobre.mp4.asset.json";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
@@ -757,6 +758,8 @@ function Inner({ userId }: { userId: string }) {
                 <div
                   className={`flex flex-col items-center gap-1 ${locked ? "opacity-90" : "transition hover:scale-105"}`}
                 >
+                  <div className="relative">
+                  {c && <ChristmasHat className="-top-5 left-1/2 w-12 -translate-x-[40%]" />}
                   <div
                     className={`grid h-14 w-14 place-items-center rounded-full border-2 font-display text-sm shadow-lg ${
                       c
@@ -771,6 +774,7 @@ function Inner({ userId }: { userId: string }) {
                           pool={c.pool}
                           name={c.pool.nombre}
                           className="h-full w-full"
+                          hat={false}
                         />
                         <span className="absolute inset-x-0 bottom-0 bg-black/60 text-[10px] leading-tight text-white">
                           {cartaPuntos(c.pool.rating, c.pool.rareza)}
@@ -779,6 +783,7 @@ function Inner({ userId }: { userId: string }) {
                     ) : (
                       t(POS_SHORT_EU[slot], POS_SHORT[slot])
                     )}
+                  </div>
                   </div>
                   <div
                     translate={c ? "no" : undefined}
