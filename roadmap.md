@@ -61,3 +61,5 @@
 - [x] Móvil: «Mis jugadores» y el selector de la alineación muestran 2 fichas por fila (3 en pantalla mayor); texto compactado para que nada se corte ni se solape; comprobado a 375 px y 1280 px sin tocar cálculos.
 - [x] Equipo: quitado el botón «Todos/Total» del historial de jornadas; solo se ve una jornada cada vez (la más reciente al entrar) y se cambia pulsando J1, J2…; comprobado con sesión real sin tocar datos.
 - Security: player card photo downloads not tied to owner (fix)
+- [x] Gorro navideño automático: se pone el 24 dic 00:00 y se quita el 7 ene 00:00 (hora de Madrid) solo, sin recargar; 5 pruebas de horario correctas.
+- [ ] Comprobar el gorro en periodo real (24 dic–6 ene): verificar que aparece solo el 24 dic y desaparece solo el 7 ene, con la sesión y las fotos reales.

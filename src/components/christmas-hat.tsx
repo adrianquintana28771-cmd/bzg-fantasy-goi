@@ -10,10 +10,23 @@ export function isChristmasTime(date = new Date()) {
   return (month === 12 && day >= 24) || (month === 1 && day <= 6);
 }
 
-/** Client-only check so server and browser render the same first HTML. */
+/** Client-only check so server and browser render the same first HTML.
+ *  Re-checks every minute and when the tab regains focus, so the hat appears
+ *  and disappears by itself at the period boundaries without reloading. */
 export function useChristmasTime() {
   const [on, setOn] = useState(false);
-  useEffect(() => setOn(isChristmasTime()), []);
+  useEffect(() => {
+    const sync = () => setOn(isChristmasTime());
+    sync();
+    const id = setInterval(sync, 60_000);
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("focus", sync);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("focus", sync);
+    };
+  }, []);
   return on;
 }
 
