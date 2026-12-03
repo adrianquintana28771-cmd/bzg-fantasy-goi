@@ -133,9 +133,11 @@ export function EquipoCard({
           images={images}
           pool={pool}
           name={pool.nombre}
+          hat={false}
           className="absolute left-[7.7%] top-[15.6%] h-[31.5%] w-[34%] [clip-path:polygon(0_8%,10%_4%,25%_1%,50%_0,75%_1%,90%_4%,100%_8%,100%_79%,50%_100%,0_79%)]"
         />
       </div>
+      <ChristmasHat className="left-[24.7%] top-[7%] w-[23.8%] -translate-x-[62%]" />
       <div translate="no" title={pool.nombre} style={{ fontSize: `min(10cqw, ${Math.round(150 / Math.max(nombre.length, 1) * 10) / 10}cqw)` }} className="absolute inset-x-[7%] top-[4%] overflow-hidden whitespace-nowrap font-semibold leading-tight">{nombre}</div>
       <div className="absolute left-[46%] right-[5%] top-[21%] flex min-w-0 flex-col gap-[1.5cqw] bg-card p-[1cqw] text-card-foreground">
         {pool.club_teams?.nombre && <div translate="no" className="break-words text-[6.5cqw] leading-tight">{pool.club_teams.nombre}</div>}
