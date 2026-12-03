@@ -102,7 +102,7 @@ export function CardPhoto({
     <div className={cn("relative overflow-hidden", className)}>
       <PlayerPhotoBackground />
       {src && <img src={src} onError={onError} loading="lazy" decoding="async" alt={name ?? ""} className="relative h-full w-full translate-y-[6%] object-cover object-top" />}
-      {hat && <ChristmasHat className="left-1/2 -top-[12%] w-[70%] -translate-x-[65%]" />}
+      {hat && <ChristmasHat className="left-1/2 -top-[3%] w-[70%] -translate-x-[65%]" />}
     </div>
   );
 }
