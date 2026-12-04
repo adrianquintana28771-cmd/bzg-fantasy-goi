@@ -400,6 +400,13 @@
       "when": 1796364302612,
       "tag": "0056_legacy_cards_visible",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1796365750903,
+      "tag": "0057_fix_legacy_policy_recursion",
+      "breakpoints": true
     }
   ]
 }
