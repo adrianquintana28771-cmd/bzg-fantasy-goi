@@ -32,6 +32,6 @@ Player photo surfaces share decorative layers and resolve existing Storage objec
 - Season close/activate are gated server-side by `season_status()` (last match jornada closed; August+ in Europe/Madrid) and the UI only renders them when allowed; why: hidden from every role until the moment applies.
 - Legacy rarity is gated by the storage object `templates/ficha_legacy.*` (`legacy_enabled()`); uploading it calls `admin_activate_legacy()` which converts inactive players' active-season cards (backup in `private.legacy_conversion_backup`) and sets pack % from `private.sobre_config.pct_legacy`; why: everything stays hidden until the template exists, with no new public tables.
 - Legacy card points are random past jornadas stored as normal `player_jornada_stats` rows (filled on jornada lock) and excluded from `recalc_player_stats`; why: every existing ranking/lineup read keeps working with only the ×2 multiplier added.
-- Colección reads permanent `user_card_history` (trigger on `user_players`; backfilled); why: consumed cards stay in the album.
-- Christmas hat: 24 Dec–6 Jan Madrid, checked after mount; why: yearly, no hydration mismatch.
-- Match sync: when a source switches to a new competition phase, its jornadas continue after the team's earlier-competition jornadas (offset by their max); why: phase changes must not overwrite past results or reuse Fantasy jornada numbers.
+- Colección reads permanent `user_card_history`; why: consumed cards stay.
+- Xmas hat: 24 Dec–6 Jan Madrid, after mount.
+- Match sync: a new competition phase continues jornada numbers after the team's earlier phases; why: keep past results.
