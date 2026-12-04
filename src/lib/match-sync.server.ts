@@ -64,6 +64,34 @@ async function fetchText(url: string) {
 
 type Source = { id: string; nombre: string; url: string; team_id: string | null; equipo_fed: string | null };
 
+export type MatchRow = {
+  rival: string;
+  es_local: boolean;
+  goles_favor: number | null;
+  goles_contra: number | null;
+};
+
+// La federación copia a veces en la fase nueva un partido ya jugado: mismo rival, misma
+// cancha y mismo marcador. Ese partido no se vuelve a guardar, para no dejar datos repetidos.
+export function esPartidoRepetido(
+  rows: MatchRow[],
+  rival: string,
+  esLocal: boolean,
+  gl: number | null,
+  gv: number | null,
+) {
+  if (gl == null || gv == null) return false; // un partido sin jugar no puede estar repetido
+  const gf = esLocal ? gl : gv;
+  const gc = esLocal ? gv : gl;
+  return rows.some(
+    (m) =>
+      m.rival === rival &&
+      m.es_local === esLocal &&
+      m.goles_favor === gf &&
+      m.goles_contra === gc,
+  );
+}
+
 export async function syncSource(admin: SupabaseClient, src: Source) {
   const torneo = new URL(src.url).searchParams.get("id");
   if (!torneo || !src.team_id) throw new Error("Falta id de torneo o equipo");
@@ -104,6 +132,8 @@ export async function syncSource(admin: SupabaseClient, src: Source) {
     const row = (existing ?? []).find(
       (m) => m.jornada === p.jornada && (m.competicion == null || m.competicion === competicion),
     );
+    // Solo se evita crear: un partido ya guardado se sigue corrigiendo normalmente.
+    if (!row && esPartidoRepetido(existing ?? [], rival, local, p.gl, p.gv)) continue;
     const patch: Record<string, unknown> = {};
     const fecha = p.fecha ?? row?.fecha ?? p.fechaJornada;
     if (!row) {
