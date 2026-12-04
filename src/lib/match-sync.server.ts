@@ -84,9 +84,20 @@ export async function syncSource(admin: SupabaseClient, src: Source) {
     .eq("team_id", src.team_id);
   if (error) throw error;
 
+  // Nueva fase (otra competición): continúa la numeración tras las jornadas previas del equipo.
+  const parsed = parseCalendario(cal);
+  const fechas = parsed.map((p) => p.fecha ?? p.fechaJornada).filter((f): f is string => !!f).sort();
+  const offset = Math.max(
+    0,
+    ...(existing ?? [])
+      .filter((m) => m.competicion && m.competicion !== competicion && fechas[0] && m.fecha < fechas[0])
+      .map((m) => m.jornada),
+  );
+
   let creados = 0;
   let actualizados = 0;
-  for (const p of parseCalendario(cal)) {
+  for (const raw of parsed) {
+    const p = { ...raw, jornada: raw.jornada + offset };
     const local = nuestro(p.local);
     if (!local && !nuestro(p.visitante)) continue;
     const rival = local ? p.visitante : p.local;

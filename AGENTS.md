@@ -34,3 +34,4 @@ Player photo surfaces share decorative layers and resolve existing Storage objec
 - Legacy card points are random past jornadas stored as normal `player_jornada_stats` rows (filled on jornada lock) and excluded from `recalc_player_stats`; why: every existing ranking/lineup read keeps working with only the ×2 multiplier added.
 - Colección reads permanent `user_card_history` (trigger on `user_players`; backfilled); why: consumed cards stay in the album.
 - Christmas hat: 24 Dec–6 Jan Madrid, checked after mount; why: yearly, no hydration mismatch.
+- Match sync: when a source switches to a new competition phase, its jornadas continue after the team's earlier-competition jornadas (offset by their max); why: phase changes must not overwrite past results or reuse Fantasy jornada numbers.
