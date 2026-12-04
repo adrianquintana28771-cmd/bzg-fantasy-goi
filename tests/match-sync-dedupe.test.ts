@@ -29,3 +29,12 @@ describe("partidos repetidos en el cambio de fase", () => {
     expect(esPartidoRepetido(faseA, "URDULIZ BERANGO ESKUBALOIA", true, null, null)).toBe(false);
   });
 });
+
+import { numerarFase } from "../src/lib/match-sync.server";
+describe("numerarFase", () => {
+  it("los partidos copiados no consumen jornada", () => {
+    const previas = [{ rival: "URDULIZ", es_local: false, goles_favor: 37, goles_contra: 35 }] as never;
+    const p = (rival: string, local: boolean, gl: number | null, gv: number | null) => ({ raw: { gl, gv }, local, rival });
+    expect(numerarFase([p("URDULIZ", false, 35, 37), p("ERROTABARRI", false, null, null), p("LAUDIO", true, null, null)], previas, 10)).toEqual([null, 11, 12]);
+  });
+});

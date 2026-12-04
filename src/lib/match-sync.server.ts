@@ -92,6 +92,19 @@ export function esPartidoRepetido(
   );
 }
 
+// Nueva fase: numera secuencialmente tras `offset` los partidos propios, omitiendo
+// los copiados de fases anteriores (null), para que coincidan con los fines de semana reales.
+export function numerarFase(
+  propios: { raw: { gl: number | null; gv: number | null }; local: boolean; rival: string }[],
+  previas: MatchRow[],
+  offset: number,
+): (number | null)[] {
+  let n = offset;
+  return propios.map(({ raw, local, rival }) =>
+    esPartidoRepetido(previas, rival, local, raw.gl, raw.gv) ? null : ++n,
+  );
+}
+
 export async function syncSource(admin: SupabaseClient, src: Source) {
   const torneo = new URL(src.url).searchParams.get("id");
   if (!torneo || !src.team_id) throw new Error("Falta id de torneo o equipo");
@@ -122,13 +135,23 @@ export async function syncSource(admin: SupabaseClient, src: Source) {
       .map((m) => m.jornada),
   );
 
+  const previas = (existing ?? []).filter((m) => m.competicion && m.competicion !== competicion);
+  const propios = parsed
+    .map((raw) => {
+      const local = nuestro(raw.local);
+      return local || nuestro(raw.visitante)
+        ? { raw, local, rival: local ? raw.visitante : raw.local }
+        : null;
+    })
+    .filter((x): x is { raw: Parsed; local: boolean; rival: string } => !!x);
+  const jornadas = offset > 0 ? numerarFase(propios, previas, offset) : null;
+
   let creados = 0;
   let actualizados = 0;
-  for (const raw of parsed) {
-    const p = { ...raw, jornada: raw.jornada + offset };
-    const local = nuestro(p.local);
-    if (!local && !nuestro(p.visitante)) continue;
-    const rival = local ? p.visitante : p.local;
+  for (const [i, { raw, local, rival }] of propios.entries()) {
+    const j = jornadas ? jornadas[i] : raw.jornada;
+    if (j == null) continue; // partido copiado de la fase anterior
+    const p = { ...raw, jornada: j };
     const row = (existing ?? []).find(
       (m) => m.jornada === p.jornada && (m.competicion == null || m.competicion === competicion),
     );
