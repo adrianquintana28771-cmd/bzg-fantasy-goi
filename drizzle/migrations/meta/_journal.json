@@ -393,6 +393,13 @@
       "when": 1796221419325,
       "tag": "0055_user_card_history",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1796364302612,
+      "tag": "0056_legacy_cards_visible",
+      "breakpoints": true
     }
   ]
 }
