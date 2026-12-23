@@ -240,6 +240,17 @@ function Admin() {
             to="/admin/fotos"
           />
         )}
+        {canManageAll && (
+          <Section
+            icon={FileText}
+            title={t("Lorpenen kudeaketa", "Gestión de logros")}
+            description={t(
+              "Gehitu edo ezabatu lorpenak eta igo haien bannerrak.",
+              "Añade o elimina logros y sube sus banners.",
+            )}
+            to="/admin/logros"
+          />
+        )}
         {isSuperAdmin && (
           <Section
             icon={Calendar}

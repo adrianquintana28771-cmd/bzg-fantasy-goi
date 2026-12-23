@@ -707,6 +707,54 @@ export type Database = {
           },
         ]
       }
+      logros: {
+        Row: {
+          created_at: string
+          descripcion_es: string
+          descripcion_eu: string
+          id: string
+          meta: number
+          orden: number
+          team_id: string | null
+          tipo: string
+          titulo_es: string
+          titulo_eu: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          descripcion_es?: string
+          descripcion_eu?: string
+          id: string
+          meta?: number
+          orden?: number
+          team_id?: string | null
+          tipo: string
+          titulo_es: string
+          titulo_eu: string
+        }
+        Update: {
+          created_at?: string
+          descripcion_es?: string
+          descripcion_eu?: string
+          id?: string
+          meta?: number
+          orden?: number
+          team_id?: string | null
+          tipo?: string
+          titulo_es?: string
+          titulo_eu?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "logros_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "club_teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       match_sources: {
         Row: {
           activo: boolean
@@ -1236,6 +1284,40 @@ export type Database = {
           },
         ]
       }
+      user_logros: {
+        Row: {
+          conseguido_at: string
+          logro_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conseguido_at?: string
+          logro_id: string
+          user_id: string
+        }
+        Update: {
+          conseguido_at?: string
+          logro_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_logros_logro_id_fkey"
+            columns: ["logro_id"]
+            isOneToOne: false
+            referencedRelation: "logros"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_logros_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_misiones: {
         Row: {
           claimed_at: string
@@ -1384,6 +1466,7 @@ export type Database = {
         Returns: undefined
       }
       admin_create_mission_code: { Args: { _codigo: string }; Returns: string }
+      admin_delete_logro: { Args: { _id: string }; Returns: undefined }
       admin_delete_mision: { Args: { _id: string }; Returns: undefined }
       admin_get_sobre_config: {
         Args: Record<PropertyKey, never>
@@ -1412,6 +1495,18 @@ export type Database = {
         }[]
       }
       admin_prepare_next_season: { Args: { _nombre: string }; Returns: string }
+      admin_save_logro: {
+        Args: {
+          _descripcion_es: string
+          _descripcion_eu: string
+          _meta: number
+          _team_id: string
+          _tipo: string
+          _titulo_es: string
+          _titulo_eu: string
+        }
+        Returns: string
+      }
       admin_save_mision: {
         Args: {
           _activa: boolean
@@ -1500,6 +1595,7 @@ export type Database = {
       my_logros: {
         Args: Record<PropertyKey, never>
         Returns: {
+          conseguido: boolean
           id: string
           meta: number
           progreso: number

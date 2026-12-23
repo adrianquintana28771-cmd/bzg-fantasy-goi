@@ -11,7 +11,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { openGuidedTour } from "@/components/guided-tour";
 import { useDisplayPoints } from "@/hooks/use-display-points";
 import { userRankingSummary } from "@/lib/user-ranking-summary";
-import { LOGROS, bannerDisponible, logroDesbloqueado, useBannerImages, useMyLogros } from "@/lib/logros";
+import { bannerDisponible, logroDesbloqueado, useBannerImages, useLogros, useMyLogros } from "@/lib/logros";
 
 const initials = (name: string) =>
   name.trim().split(/\s+/).slice(0, 2).map((w) => w.charAt(0)).join("").toUpperCase() || "?";
@@ -56,6 +56,8 @@ export function ProfileDrawer() {
     },
   });
   const logros = useMyLogros(open && canPlay);
+  const catalogo = useLogros(open && canPlay);
+  const conseguidos = (logros.data ?? []).filter((l) => l.conseguido).length;
   const images = useBannerImages();
   const urls = images.data?.urls ?? {};
   const active = profile.data?.banner ?? null;
@@ -132,11 +134,16 @@ export function ProfileDrawer() {
                 "Cada logro da un banner. Elige el que quieres mostrar en la clasificación.",
               )}
             </p>
-            {logros.isPending && <p className="mt-3 text-sm text-muted-foreground">{t("Kargatzen…", "Cargando…")}</p>}
-            {logros.isError && <p role="alert" className="mt-3 text-sm text-destructive">{t("Ezin izan dira lorpenak kargatu.", "No se pudieron cargar los logros.")}</p>}
-            {logros.data && (
+            {(logros.isPending || catalogo.isPending) && <p className="mt-3 text-sm text-muted-foreground">{t("Kargatzen…", "Cargando…")}</p>}
+            {(logros.isError || catalogo.isError) && <p role="alert" className="mt-3 text-sm text-destructive">{t("Ezin izan dira lorpenak kargatu.", "No se pudieron cargar los logros.")}</p>}
+            {logros.data && catalogo.data && (
+              <p className="mt-2 text-xs font-semibold tabular-nums">
+                {conseguidos}/{catalogo.data.length} {t("lortuta", "conseguidos")}
+              </p>
+            )}
+            {logros.data && catalogo.data && (
               <ul className="mt-3 space-y-2">
-                {LOGROS.map((l) => {
+                {catalogo.data.map((l) => {
                   const p = logros.data.find((x) => x.id === l.id);
                   const done = logroDesbloqueado(p);
                   const usable = bannerDisponible(l.id, logros.data, urls);
@@ -147,13 +154,13 @@ export function ProfileDrawer() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 text-sm font-semibold">
                             {done ? <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden /> : <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />}
-                            <span className="break-words">{t(l.titulo[0], l.titulo[1])}</span>
+                            <span className="break-words">{t(l.titulo_eu, l.titulo_es)}</span>
                           </div>
-                          <p className="mt-0.5 text-xs text-muted-foreground">{t(l.descripcion[0], l.descripcion[1])}</p>
+                          <p className="mt-0.5 text-xs text-muted-foreground">{t(l.descripcion_eu, l.descripcion_es)}</p>
                         </div>
                         <span className="shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">{p ? `${p.progreso}/${p.meta}` : ""}</span>
                       </div>
-                      {p && !done && (
+                      {p && !done && p.meta > 0 && (
                         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary" aria-hidden>
                           <div className="h-full rounded-full bg-primary" style={{ width: `${Math.round((p.progreso / p.meta) * 100)}%` }} />
                         </div>
@@ -172,7 +179,7 @@ export function ProfileDrawer() {
                           className="mt-2 w-full"
                           disabled={setBanner.isPending}
                           onClick={() => setBanner.mutate(isActive ? null : l.id)}
-                          aria-label={`${isActive ? t("Kendu bannerra", "Quitar banner") : t("Erabili bannerra", "Usar banner")} · ${t(l.titulo[0], l.titulo[1])}`}
+                          aria-label={`${isActive ? t("Kendu bannerra", "Quitar banner") : t("Erabili bannerra", "Usar banner")} · ${t(l.titulo_eu, l.titulo_es)}`}
                         >
                           {isActive ? t("Kendu bannerra", "Quitar banner") : t("Erabili bannerra", "Usar banner")}
                         </Button>

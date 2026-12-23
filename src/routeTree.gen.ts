@@ -27,6 +27,7 @@ import { Route as AdminFotosRouteImport } from './routes/admin.fotos'
 import { Route as AdminFuentesRouteImport } from './routes/admin.fuentes'
 import { Route as AdminInicioRouteImport } from './routes/admin.inicio'
 import { Route as AdminJugadoresRouteImport } from './routes/admin.jugadores'
+import { Route as AdminLogrosRouteImport } from './routes/admin.logros'
 import { Route as AdminMisionesRouteImport } from './routes/admin.misiones'
 import { Route as AdminPasswordRouteImport } from './routes/admin.password'
 import { Route as AdminPosicionesRouteImport } from './routes/admin.posiciones'
@@ -129,6 +130,11 @@ const AdminJugadoresRoute = AdminJugadoresRouteImport.update({
   path: '/admin/jugadores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLogrosRoute = AdminLogrosRouteImport.update({
+  id: '/admin/logros',
+  path: '/admin/logros',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminMisionesRoute = AdminMisionesRouteImport.update({
   id: '/admin/misiones',
   path: '/admin/misiones',
@@ -204,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/admin/fuentes': typeof AdminFuentesRoute
   '/admin/inicio': typeof AdminInicioRoute
   '/admin/jugadores': typeof AdminJugadoresRoute
+  '/admin/logros': typeof AdminLogrosRoute
   '/admin/misiones': typeof AdminMisionesRoute
   '/admin/password': typeof AdminPasswordRoute
   '/admin/posiciones': typeof AdminPosicionesRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/admin/fuentes': typeof AdminFuentesRoute
   '/admin/inicio': typeof AdminInicioRoute
   '/admin/jugadores': typeof AdminJugadoresRoute
+  '/admin/logros': typeof AdminLogrosRoute
   '/admin/misiones': typeof AdminMisionesRoute
   '/admin/password': typeof AdminPasswordRoute
   '/admin/posiciones': typeof AdminPosicionesRoute
@@ -267,6 +275,7 @@ export interface FileRoutesById {
   '/admin/fuentes': typeof AdminFuentesRoute
   '/admin/inicio': typeof AdminInicioRoute
   '/admin/jugadores': typeof AdminJugadoresRoute
+  '/admin/logros': typeof AdminLogrosRoute
   '/admin/misiones': typeof AdminMisionesRoute
   '/admin/password': typeof AdminPasswordRoute
   '/admin/posiciones': typeof AdminPosicionesRoute
@@ -300,6 +309,7 @@ export interface FileRouteTypes {
     | '/admin/fuentes'
     | '/admin/inicio'
     | '/admin/jugadores'
+    | '/admin/logros'
     | '/admin/misiones'
     | '/admin/password'
     | '/admin/posiciones'
@@ -331,6 +341,7 @@ export interface FileRouteTypes {
     | '/admin/fuentes'
     | '/admin/inicio'
     | '/admin/jugadores'
+    | '/admin/logros'
     | '/admin/misiones'
     | '/admin/password'
     | '/admin/posiciones'
@@ -362,6 +373,7 @@ export interface FileRouteTypes {
     | '/admin/fuentes'
     | '/admin/inicio'
     | '/admin/jugadores'
+    | '/admin/logros'
     | '/admin/misiones'
     | '/admin/password'
     | '/admin/posiciones'
@@ -394,6 +406,7 @@ export interface RootRouteChildren {
   AdminFuentesRoute: typeof AdminFuentesRoute
   AdminInicioRoute: typeof AdminInicioRoute
   AdminJugadoresRoute: typeof AdminJugadoresRoute
+  AdminLogrosRoute: typeof AdminLogrosRoute
   AdminMisionesRoute: typeof AdminMisionesRoute
   AdminPasswordRoute: typeof AdminPasswordRoute
   AdminPosicionesRoute: typeof AdminPosicionesRoute
@@ -536,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminJugadoresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/logros': {
+      id: '/admin/logros'
+      path: '/admin/logros'
+      fullPath: '/admin/logros'
+      preLoaderRoute: typeof AdminLogrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/misiones': {
       id: '/admin/misiones'
       path: '/admin/misiones'
@@ -634,6 +654,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminFuentesRoute: AdminFuentesRoute,
   AdminInicioRoute: AdminInicioRoute,
   AdminJugadoresRoute: AdminJugadoresRoute,
+  AdminLogrosRoute: AdminLogrosRoute,
   AdminMisionesRoute: AdminMisionesRoute,
   AdminPasswordRoute: AdminPasswordRoute,
   AdminPosicionesRoute: AdminPosicionesRoute,
