@@ -9,7 +9,6 @@ import {
   Shield,
   Sparkles,
   BarChart3,
-  CircleHelp,
   Layers,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
@@ -19,7 +18,6 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { AuthPanel } from "@/components/auth-panel";
 import { LangToggle, useT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { openGuidedTour } from "@/components/guided-tour";
 import { ProfileDrawer } from "@/components/profile-drawer";
 
 type NavItem = {
@@ -108,34 +106,8 @@ export function SiteHeader() {
         </Link>
         </div>
 
-        {user ? (
+        {!user && (
           <div className="flex items-center gap-2">
-            <LangToggle />
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="min-h-11 min-w-11"
-              onClick={openGuidedTour}
-              aria-label={t("Laguntza-ibilbidea ireki", "Abrir tutorial guiado")}
-              title={t("Laguntza", "Ayuda")}
-            >
-              <CircleHelp aria-hidden />
-            </Button>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="min-h-11 min-w-11"
-              onClick={openGuidedTour}
-              aria-label={t("Laguntza-ibilbidea ireki", "Abrir tutorial guiado")}
-              title={t("Laguntza", "Ayuda")}
-            >
-              <CircleHelp aria-hidden />
-            </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button data-tour="login" className="h-auto rounded-lg px-3 py-2 shadow-card hover:-translate-y-0.5">
