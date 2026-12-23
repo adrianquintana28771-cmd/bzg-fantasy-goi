@@ -64,7 +64,7 @@
 - [x] Gorro navideño automático: se pone el 24 dic 00:00 y se quita el 7 ene 00:00 (hora de Madrid) solo, sin recargar; 5 pruebas de horario correctas.
 - [ ] Comprobar el gorro en periodo real (24 dic–6 ene): verificar que aparece solo el 24 dic y desaparece solo el 7 ene, con la sesión y las fotos reales.
 - [x] Barra lateral de perfil (estilo X) con logros y banners; el banner elegido se ve en la clasificación de usuarios y al abrir una alineación. Sin tablas nuevas.
-- [ ] Subir las 28 imágenes de los banners (800×160) en Admin → Gestión de logros: hasta entonces ningún banner se puede elegir. Esperando las imágenes del usuario.
+- [x] Los 28 logros tienen imagen: 19 recortes de la hoja y 7 versiones con nombre de equipo subidos al almacenamiento privado (800×160 WebP); Debut y Todo el club existentes conservados. Las 28 imágenes cargan en la barra lateral con la cuenta de pruebas.
 - [x] 28 logros del documento REGLAS_GENERALES guardados y calculados hacia atrás; sustituyen a los 9 iniciales. Recuentos comprobados contra las alineaciones congeladas.
 - [x] Admin → Gestión de logros: añadir, eliminar y subir banners (solo Super Admin; rechazo comprobado con la cuenta de pruebas).
 - [ ] Probar añadir/eliminar logro y subir banner con sesión Super Admin: no hay sesión autorizada disponible.
