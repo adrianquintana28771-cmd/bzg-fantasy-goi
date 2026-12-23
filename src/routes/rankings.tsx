@@ -307,7 +307,7 @@ function UsuariosRanking({ jor }: { jor: JornadaSel }) {
             <Button variant="ghost" onClick={() => setSelectedUser(banner ? { ...u, banner } : u)} className={`relative h-auto w-full justify-between gap-3 overflow-hidden whitespace-normal rounded-xl border border-border bg-card px-4 py-3 text-left shadow-card ${banner ? "text-white hover:text-white" : ""}`} aria-label={`${t("Lerrokadura ikusi", "Ver alineación")} · ${u.nombre}`}>
             {banner && (
               <>
-                <img data-testid="ranking-banner" src={banner} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img data-testid="ranking-banner" src={banner} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-fill" />
                 <span className="absolute inset-0 bg-black/55" aria-hidden />
               </>
             )}
