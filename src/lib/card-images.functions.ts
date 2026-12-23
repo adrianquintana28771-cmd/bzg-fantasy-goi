@@ -8,7 +8,7 @@ export const signCardImagePaths = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { folders: string[] }) => {
     const folders = Array.isArray(input?.folders) ? input.folders : [];
-    if (folders.length > 2000 || folders.some((f) => typeof f !== "string" || !/^([0-9a-f-]{36}|templates)$/i.test(f))) throw new Error("Invalid input");
+    if (folders.length > 2000 || folders.some((f) => typeof f !== "string" || !/^([0-9a-f-]{36}|templates|banners)$/i.test(f))) throw new Error("Invalid input");
     return { folders: [...new Set(folders)] };
   })
   .handler(async ({ data }) => {

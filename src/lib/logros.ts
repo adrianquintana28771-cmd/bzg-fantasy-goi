@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { CARD_BUCKET } from "@/lib/card-images";
+import { signCardImagePaths } from "@/lib/card-images.functions";
 import { useAuth } from "@/lib/auth-context";
 
 /** Carpeta del bucket de fichas donde vive la imagen de cada banner: banners/<id del logro>.<ext> */
@@ -41,29 +41,24 @@ export function bannerFiles(names: string[]): Record<string, string> {
   return out;
 }
 
+/** Las imágenes se piden al servidor con sesión iniciada, igual que las fichas: la carpeta no es de lectura pública. */
 async function fetchBannerImages() {
-  const bucket = supabase.storage.from(CARD_BUCKET);
-  const { data: files, error } = await bucket.list(BANNER_FOLDER, { limit: 200 });
-  if (error) throw error;
-  const chosen = bannerFiles((files ?? []).filter((f) => f.id).map((f) => f.name));
-  const paths = Object.values(chosen).map((name) => `${BANNER_FOLDER}/${name}`);
+  const { files, signed } = await signCardImagePaths({ data: { folders: [BANNER_FOLDER] } });
+  const names = files.map((path) => path.slice(BANNER_FOLDER.length + 1));
   const urls: Record<string, string> = {};
   const all: Record<string, string[]> = {};
-  for (const f of files ?? []) if (f.id) (all[f.name.replace(/\.[^.]+$/, "")] ??= []).push(`${BANNER_FOLDER}/${f.name}`);
-  if (paths.length) {
-    const { data: signed, error: e2 } = await bucket.createSignedUrls(paths, 60 * 60 * 6);
-    if (e2) throw e2;
-    for (const s of signed ?? []) {
-      const id = s.path?.slice(BANNER_FOLDER.length + 1).replace(/\.[^.]+$/, "");
-      if (id && s.signedUrl && !s.error) urls[id] = s.signedUrl;
-    }
+  for (const name of names) (all[name.replace(/\.[^.]+$/, "")] ??= []).push(`${BANNER_FOLDER}/${name}`);
+  for (const [id, name] of Object.entries(bannerFiles(names))) {
+    const url = signed[`${BANNER_FOLDER}/${name}`];
+    if (url) urls[id] = url;
   }
   return { urls, paths: all };
 }
 
 /** id de logro → imagen de su banner (solo los que ya tienen imagen subida). */
 export function useBannerImages() {
-  return useQuery({ queryKey: ["banner-images"], queryFn: fetchBannerImages, staleTime: 1000 * 60 * 30 });
+  const { user } = useAuth();
+  return useQuery({ queryKey: ["banner-images", user?.id], enabled: !!user, queryFn: fetchBannerImages, staleTime: 1000 * 60 * 30 });
 }
 
 /** user_id → id del logro cuyo banner lleva puesto. */

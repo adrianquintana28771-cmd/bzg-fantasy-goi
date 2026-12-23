@@ -414,6 +414,13 @@
       "when": 1798011050515,
       "tag": "0058_logros_banners",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1798013089322,
+      "tag": "0059_banners_sin_lectura_publica",
+      "breakpoints": true
     }
   ]
 }

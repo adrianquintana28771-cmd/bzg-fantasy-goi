@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Banners lectura publica" ON storage.objects;
