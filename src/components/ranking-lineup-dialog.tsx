@@ -8,7 +8,7 @@ import { POS_SHORT, POS_SHORT_EU } from "@/components/equipo-card";
 import type { JornadaSel } from "@/components/jornada-bar";
 
 export function RankingLineupDialog({ user, jornada, onClose }: {
-  user: { userId: string; nombre: string } | null;
+  user: { userId: string; nombre: string; banner?: string } | null;
   jornada: JornadaSel;
   onClose: () => void;
 }) {
@@ -33,6 +33,7 @@ export function RankingLineupDialog({ user, jornada, onClose }: {
     <Dialog open={!!user} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
+          {user?.banner && <img src={user.banner} alt="" className="mb-2 aspect-[5/1] w-full rounded-lg object-cover" />}
           <DialogTitle>
             {t("Lerrokadura", "Alineación")} · <span translate="no">{user?.nombre}</span>
             {number !== null && ` · J${number}`}

@@ -407,6 +407,13 @@
       "when": 1796365750903,
       "tag": "0057_fix_legacy_policy_recursion",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1798011050515,
+      "tag": "0058_logros_banners",
+      "breakpoints": true
     }
   ]
 }

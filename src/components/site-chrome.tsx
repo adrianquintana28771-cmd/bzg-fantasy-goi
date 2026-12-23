@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   Home,
   Trophy,
@@ -6,7 +6,6 @@ import {
   ClipboardList,
   Settings,
   LogIn,
-  LogOut,
   Shield,
   Sparkles,
   BarChart3,
@@ -21,6 +20,7 @@ import { AuthPanel } from "@/components/auth-panel";
 import { LangToggle, useT } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { openGuidedTour } from "@/components/guided-tour";
+import { ProfileDrawer } from "@/components/profile-drawer";
 
 type NavItem = {
   to: string;
@@ -83,30 +83,16 @@ const BASE_NAV: NavItem[] = [
 ];
 
 export function SiteHeader() {
-  const { user, displayName, signOut, isStaff, isSuperAdmin, isManager, isAdmin, isAdminMisiones } = useAuth();
+  const { user } = useAuth();
   const t = useT();
-  const roleLabel = isSuperAdmin
-    ? "Super admin"
-    : isManager
-      ? "Manager"
-      : isAdmin
-        ? "Admin"
-        : isAdminMisiones
-          ? t("Misioen administratzailea", "Admin misiones")
-          : t("Erabiltzailea", "Usuario");
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-
-  async function handleSignOut() {
-    if (!window.confirm(t("Saioa itxi nahi duzu?", "¿Deseas cerrar sesión?"))) return;
-    await signOut();
-    navigate({ to: "/auth", replace: true });
-  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="bzg-stripe h-1 w-full" />
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+        <ProfileDrawer />
         <Link to="/" className="flex min-w-0 items-center gap-2.5">
           <img
             src={escudoAsset.url}
@@ -120,6 +106,7 @@ export function SiteHeader() {
             </div>
           </div>
         </Link>
+        </div>
 
         {user ? (
           <div className="flex items-center gap-2">
@@ -135,22 +122,6 @@ export function SiteHeader() {
             >
               <CircleHelp aria-hidden />
             </Button>
-            <div className="hidden text-right sm:block">
-              <div className="truncate text-sm font-semibold">
-                {displayName ?? t("Erabiltzailea", "Usuario")}
-              </div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
-                {roleLabel}
-              </div>
-            </div>
-            <button
-              onClick={handleSignOut}
-              aria-label={t("Saioa itxi", "Cerrar sesión")}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-2 text-sm font-semibold text-foreground hover:bg-secondary"
-            >
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">{t("Irten", "Salir")}</span>
-            </button>
           </div>
         ) : (
           <div className="flex items-center gap-2">

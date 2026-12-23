@@ -10,6 +10,7 @@ import { useT, useLang } from "@/lib/i18n";
 import { JornadaBar, useCalendarJornadas, type JornadaSel } from "@/components/jornada-bar";
 import { Button } from "@/components/ui/button";
 import { RankingLineupDialog } from "@/components/ranking-lineup-dialog";
+import { useBannerImages, useUserBanners } from "@/lib/logros";
 import { useDisplayPoints } from "@/hooks/use-display-points";
 
 export const Route = createFileRoute("/rankings")({
@@ -193,7 +194,13 @@ function Select({
 function UsuariosRanking({ jor }: { jor: JornadaSel }) {
   const t = useT();
   const displayPts = useDisplayPoints();
-  const [selectedUser, setSelectedUser] = useState<{ userId: string; nombre: string } | null>(null);
+  const [selectedUser, setSelectedUser] = useState<{ userId: string; nombre: string; banner?: string } | null>(null);
+  const userBanners = useUserBanners();
+  const bannerImages = useBannerImages();
+  const bannerOf = (userId: string) => {
+    const id = userBanners.data?.[userId];
+    return id ? bannerImages.data?.urls[id] : undefined;
+  };
   const queryClient = useQueryClient();
   const q = useQuery({
     queryKey: ["user-ranking"],
@@ -291,12 +298,20 @@ function UsuariosRanking({ jor }: { jor: JornadaSel }) {
         </div>
       )}
       <ol className="mt-4 space-y-2">
-        {rows.map((u, i) => (
+        {rows.map((u, i) => {
+          const banner = bannerOf(u.userId);
+          return (
           <li
             key={u.userId}
           >
-            <Button variant="ghost" onClick={() => setSelectedUser(u)} className="h-auto w-full justify-between gap-3 whitespace-normal rounded-xl border border-border bg-card px-4 py-3 text-left shadow-card" aria-label={`${t("Lerrokadura ikusi", "Ver alineación")} · ${u.nombre}`}>
-            <div className="flex items-center gap-3">
+            <Button variant="ghost" onClick={() => setSelectedUser(banner ? { ...u, banner } : u)} className={`relative h-auto w-full justify-between gap-3 overflow-hidden whitespace-normal rounded-xl border border-border bg-card px-4 py-3 text-left shadow-card ${banner ? "text-white hover:text-white" : ""}`} aria-label={`${t("Lerrokadura ikusi", "Ver alineación")} · ${u.nombre}`}>
+            {banner && (
+              <>
+                <img data-testid="ranking-banner" src={banner} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-black/55" aria-hidden />
+              </>
+            )}
+            <div className="relative flex items-center gap-3">
               <span
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full font-display text-lg"
                 style={{
@@ -315,18 +330,19 @@ function UsuariosRanking({ jor }: { jor: JornadaSel }) {
               </span>
               <div className="min-w-0">
                 <div translate="no" className="break-words font-semibold">{u.nombre}</div>
-                <div className="text-xs text-muted-foreground">
+                <div className={`text-xs ${banner ? "text-white/80" : "text-muted-foreground"}`}>
                   {u.jornadas} {t("jardunaldi", "jornada(s)")}
                 </div>
               </div>
             </div>
-            <div className="text-right">
-              <div className="font-display text-2xl text-primary">{displayPts(u.puntos)}</div>
-              <div className="text-[10px] uppercase tracking-widest text-muted-foreground">pts</div>
+            <div className="relative text-right">
+              <div className={`font-display text-2xl ${banner ? "text-white" : "text-primary"}`}>{displayPts(u.puntos)}</div>
+              <div className={`text-[10px] uppercase tracking-widest ${banner ? "text-white/80" : "text-muted-foreground"}`}>pts</div>
             </div>
             </Button>
           </li>
-        ))}
+          );
+        })}
       </ol>
       <RankingLineupDialog user={selectedUser} jornada={jor} onClose={() => setSelectedUser(null)} />
     </div>

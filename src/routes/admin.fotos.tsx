@@ -19,6 +19,7 @@ import {
   type Rareza,
 } from "@/lib/card-images";
 import { fetchAllRows } from "@/lib/club-data";
+import { BANNER_FOLDER, LOGROS, useBannerImages } from "@/lib/logros";
 
 export const Route = createFileRoute("/admin/fotos")({
   head: () => ({
@@ -51,6 +52,7 @@ function Fotos() {
   const { canManageAll } = useAuth();
   const qc = useQueryClient();
   const ci = useCardImages();
+  const banners = useBannerImages();
   const [entries, setEntries] = useState<Entry[]>([]);
   const [templates, setTemplates] = useState<Partial<Record<Rareza, File>>>({});
   const [busy, setBusy] = useState(false);
@@ -242,6 +244,24 @@ function Fotos() {
     qc.invalidateQueries({ queryKey: ["card-images"] });
   };
 
+  // Banner de un logro: banners/<id>.<ext>; al reemplazar o borrar se quitan las copias anteriores.
+  const saveBanner = async (id: string, file: File | null) => {
+    const old = banners.data?.paths[id] ?? [];
+    if (file) {
+      const format = imageFormat(file.name);
+      if (!format) return alert(t("Irudi-formatu baliogabea.", "Formato de imagen no válido."));
+      if (old.length && !window.confirm(t("Bannerra ordezkatu?", "¿Reemplazar el banner?"))) return;
+      if (old.length) await supabase.storage.from(CARD_BUCKET).remove(old);
+      const { error } = await upload(`${BANNER_FOLDER}/${id}.${format.extension}`, file);
+      if (error) return alert(error.message);
+    } else if (old.length) {
+      if (!window.confirm(t("Bannerra ezabatu?", "¿Eliminar el banner?"))) return;
+      const { error } = await supabase.storage.from(CARD_BUCKET).remove(old);
+      if (error) return alert(error.message);
+    }
+    qc.invalidateQueries({ queryKey: ["banner-images"] });
+  };
+
   const list = useMemo(() => {
     const f = norm(filter);
     return (people.data ?? []).filter(
@@ -272,6 +292,40 @@ function Fotos() {
             <div key={rz} className="text-center text-xs">
               {ci.data?.templates[rz] ? <img src={ci.data.templates[rz]} alt="" className="h-32 rounded object-contain" /> : <div className="grid h-32 w-24 place-items-center rounded bg-muted">—</div>}
               <div className="mt-1">ficha_{FILE_OF[rz]}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-card">
+        <h2 className="font-display text-2xl">{t("Lorpenen bannerrak", "Banners de logros")}</h2>
+        <p className="text-sm text-muted-foreground">
+          {t(
+            "800 × 160 px (5:1), WebP edo PNG. Lorpen baten bannerra irudia igo arte ezin da aukeratu.",
+            "800 × 160 px (5:1), WebP o PNG. El banner de un logro no se puede elegir hasta que subas su imagen.",
+          )}
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {LOGROS.map((l) => (
+            <div key={l.id} className="rounded-xl border border-border p-2 text-xs">
+              {banners.data?.urls[l.id] ? (
+                <img src={banners.data.urls[l.id]} alt="" loading="lazy" className="aspect-[5/1] w-full rounded object-cover" />
+              ) : (
+                <div className="grid aspect-[5/1] w-full place-items-center rounded bg-muted text-muted-foreground">—</div>
+              )}
+              <div className="mt-2 flex items-center gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-semibold">{t(l.titulo[0], l.titulo[1])}</div>
+                  <div className="truncate text-muted-foreground">{l.id}</div>
+                </div>
+                <label className="cursor-pointer text-primary" aria-label={`${t("Bannerra igo", "Subir banner")} · ${l.id}`}>
+                  <Upload className="h-4 w-4" />
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => { saveBanner(l.id, e.target.files?.[0] ?? null); e.target.value = ""; }} />
+                </label>
+                {banners.data?.urls[l.id] && (
+                  <button type="button" onClick={() => saveBanner(l.id, null)} className="text-destructive" aria-label={`${t("Bannerra ezabatu", "Eliminar banner")} · ${l.id}`}><Trash2 className="h-4 w-4" /></button>
+                )}
+              </div>
             </div>
           ))}
         </div>

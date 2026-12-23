@@ -1166,6 +1166,7 @@ export type Database = {
       profiles: {
         Row: {
           apellido: string | null
+          banner: string | null
           created_at: string
           display_name: string | null
           dni: string
@@ -1178,6 +1179,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           apellido?: string | null
+          banner?: string | null
           created_at?: string
           display_name?: string | null
           dni: string
@@ -1189,6 +1191,7 @@ export type Database = {
         }
         Update: {
           apellido?: string | null
+          banner?: string | null
           created_at?: string
           display_name?: string | null
           dni?: string
@@ -1494,6 +1497,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      my_logros: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          meta: number
+          progreso: number
+        }[]
+      }
       open_sobre: {
         Args: { _tipo?: string }
         Returns: {
@@ -1564,6 +1575,7 @@ export type Database = {
           ultima_jornada: number
         }[]
       }
+      set_banner: { Args: { _id?: string }; Returns: undefined }
       set_player_activo: {
         Args: { _activo: boolean; _player_id: string }
         Returns: undefined
@@ -1578,6 +1590,13 @@ export type Database = {
       start_mision: { Args: { _mision_id: string }; Returns: undefined }
       tramo_pct_pts: { Args: { _pct: number; _tramos: Json }; Returns: number }
       tramo_pts: { Args: { _n: number; _tramos: Json }; Returns: number }
+      user_banners: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          banner: string
+          user_id: string
+        }[]
+      }
       user_ranking: {
         Args: Record<PropertyKey, never>
         Returns: {
