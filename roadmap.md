@@ -65,4 +65,4 @@
 - [ ] Comprobar el gorro en periodo real (24 dic–6 ene): verificar que aparece solo el 24 dic y desaparece solo el 7 ene, con la sesión y las fotos reales.
 - [x] Barra lateral de perfil (estilo X) con logros y banners; el banner elegido se ve en la clasificación de usuarios y al abrir una alineación. Sin tablas nuevas.
 - [ ] Subir las imágenes de los banners (800×160) en Gestión de fotografías → Banners de logros: hasta entonces ningún banner se puede elegir. Esperando las imágenes del usuario.
-- [ ] Confirmar la lista de logros (pregunta abierta al usuario; en uso la lista inicial propuesta).
+- [x] Lista de logros confirmada por el usuario (lista inicial propuesta).

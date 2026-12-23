@@ -94,7 +94,7 @@ export function ProfileDrawer() {
         </button>
       </SheetTrigger>
       <SheetContent side="left" className="flex w-[86%] flex-col gap-0 overflow-y-auto p-0 sm:max-w-sm">
-        <div className="relative overflow-hidden border-b border-border bg-secondary/60 px-5 pb-4 pt-10">
+        <div className="relative shrink-0 overflow-hidden border-b border-border bg-secondary/60 px-5 pb-4 pt-10">
           {activeUrl && (
             <>
               <img src={activeUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
@@ -122,7 +122,7 @@ export function ProfileDrawer() {
         </div>
 
         {canPlay && (
-          <section className="px-5 py-4" aria-labelledby="logros-titulo">
+          <section className="shrink-0 px-5 py-4" aria-labelledby="logros-titulo">
             <h2 id="logros-titulo" className="flex items-center gap-2 font-display text-xl">
               <Trophy className="h-5 w-5 text-gold" aria-hidden /> {t("Lorpenak eta bannerrak", "Logros y banners")}
             </h2>
@@ -185,7 +185,7 @@ export function ProfileDrawer() {
           </section>
         )}
 
-        <div className="mt-auto space-y-3 border-t border-border px-5 py-4">
+        <div className="mt-auto shrink-0 space-y-3 border-t border-border px-5 py-4">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-semibold">{t("Hizkuntza", "Idioma")}</span>
             <LangToggle />
