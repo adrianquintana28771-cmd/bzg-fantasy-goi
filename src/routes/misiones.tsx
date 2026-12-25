@@ -287,12 +287,13 @@ function Inner({ userId, initialQr }: { userId: string; initialQr?: string }) {
     queryFn: async () => {
       const { data } = await supabase
         .from("user_wallet")
-        .select("sobres, sobres_premium")
+        .select("sobres, sobres_premium, sobres_olentzero")
         .eq("user_id", userId)
         .maybeSingle();
       return {
         sobres: data?.sobres ?? 0,
         premium: (data as { sobres_premium?: number } | null)?.sobres_premium ?? 0,
+        olentzero: data?.sobres_olentzero ?? 0,
       };
     },
   });
@@ -379,8 +380,10 @@ function Inner({ userId, initialQr }: { userId: string; initialQr?: string }) {
       if (error) throw new Error(error.message);
       return data;
     },
-    onSuccess: () => {
-      toast.success(t("PREMIUM gutunazala lortuta!", "¡Sobre PREMIUM conseguido!"));
+    onSuccess: (_data, code) => {
+      toast.success(code.trim().toLowerCase() === "olentzero"
+        ? t("Olentzeroren gutunazala lortuta! Ireki zure taldean: 2 arrunt eta 1 arraro.", "¡Sobre de Olentzero conseguido! Ábrelo en Mi equipo: 2 comunes y 1 rara.")
+        : t("PREMIUM gutunazala lortuta!", "¡Sobre PREMIUM conseguido!"));
       setCodigo("");
       qc.invalidateQueries({ queryKey: ["wallet", userId] });
       qc.invalidateQueries({ queryKey: ["misiones", userId] });

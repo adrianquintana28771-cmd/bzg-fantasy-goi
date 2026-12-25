@@ -69,3 +69,5 @@
 - [x] Admin → Gestión de logros: añadir, eliminar y subir banners (solo Super Admin; rechazo comprobado con la cuenta de pruebas).
 - [ ] Probar añadir/eliminar logro y subir banner con sesión Super Admin: no hay sesión autorizada disponible.
 - [ ] Confirmar con el usuario: logros de equipo por temporada, «En racha» solo con jornadas existentes, entrenadores fuera de los logros de equipo.
+
+- [x] Código olentzero del 25/12/2026: canje único, sobre separado 2 comunes + 1 rara y tres cartas nuevas comprobadas con lovable; revelado y bloqueo sin saldo correctos, sobres habituales intactos.

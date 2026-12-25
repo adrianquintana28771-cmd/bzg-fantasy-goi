@@ -216,12 +216,13 @@ function Inner({ userId }: { userId: string }) {
     queryFn: async () => {
       const { data } = await supabase
         .from("user_wallet")
-        .select("sobres, sobres_premium")
+        .select("sobres, sobres_premium, sobres_olentzero")
         .eq("user_id", userId)
         .maybeSingle();
       return {
         sobres: data?.sobres ?? 0,
         premium: (data as { sobres_premium?: number } | null)?.sobres_premium ?? 0,
+        olentzero: data?.sobres_olentzero ?? 0,
       };
     },
   });
@@ -548,7 +549,7 @@ function Inner({ userId }: { userId: string }) {
   }, [sobreAbriendo, sobreRevelado]);
 
   const openSobreMut = useMutation({
-    mutationFn: async (tipo: "normal" | "premium") => {
+    mutationFn: async (tipo: "normal" | "premium" | "olentzero") => {
       const { data, error } = await (
         supabase.rpc as unknown as (
           f: string,
@@ -574,9 +575,11 @@ function Inner({ userId }: { userId: string }) {
       }));
     },
     onSuccess: async (data, tipo) => {
-      qc.setQueryData<{ sobres: number; premium: number }>(["wallet", userId], (w) =>
+      qc.setQueryData<{ sobres: number; premium: number; olentzero?: number }>(["wallet", userId], (w) =>
         w
-          ? tipo === "premium"
+          ? tipo === "olentzero"
+            ? { ...w, olentzero: Math.max(0, (w.olentzero ?? 0) - 1) }
+            : tipo === "premium"
             ? { ...w, premium: Math.max(0, w.premium - 1) }
             : { ...w, sobres: Math.max(0, w.sobres - 1) }
           : w,
@@ -597,7 +600,7 @@ function Inner({ userId }: { userId: string }) {
     },
   });
 
-  function abrirSobre(tipo: "normal" | "premium") {
+  function abrirSobre(tipo: "normal" | "premium" | "olentzero") {
     // A synchronous guard also blocks clicks before React updates the buttons.
     if (sobreBusy.current) return;
     sobreBusy.current = true;
@@ -722,6 +725,17 @@ function Inner({ userId }: { userId: string }) {
           <Sparkles className="text-gold" />
           <span className="min-w-0 break-words text-center leading-snug">{t("Premiuma", "Premium")} ({wallet.data?.premium ?? 0})</span>
         </Button>
+        {(wallet.data?.olentzero ?? 0) > 0 && (
+          <Button
+            variant="outline"
+            onClick={() => abrirSobre("olentzero")}
+            disabled={sobreAbriendo || openSobreMut.isPending}
+            className="col-span-2 h-auto min-h-14 gap-2 whitespace-normal border-primary bg-card p-3 text-card-foreground"
+          >
+            <Package className="shrink-0 text-primary" />
+            <span>{t("Olentzeroren gutunazala", "Sobre de Olentzero")} ({wallet.data?.olentzero ?? 0}) · {t("2 arrunt + 1 arraro", "2 comunes + 1 rara")}</span>
+          </Button>
+        )}
       </section>
 
       {/* Medio campo */}
