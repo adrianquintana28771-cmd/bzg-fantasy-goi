@@ -733,7 +733,7 @@ function Inner({ userId }: { userId: string }) {
             className="col-span-2 h-auto min-h-14 gap-2 whitespace-normal border-primary bg-card p-3 text-card-foreground"
           >
             <Package className="shrink-0 text-primary" />
-            <span>{t("Olentzeroren gutunazala", "Sobre de Olentzero")} ({wallet.data?.olentzero ?? 0}) · {t("2 arrunt + 1 arraro", "2 comunes + 1 rara")}</span>
+            <span>{t("Olentzeroren gutunazala", "Sobre del Olentzero")}</span>
           </Button>
         )}
       </section>
