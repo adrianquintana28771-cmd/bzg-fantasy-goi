@@ -4,7 +4,7 @@ import { ADRIAN_PLAYER_ID, ADRIAN_PLAYER_NAME, INOCENTES_START, INOCENTES_END, i
 const ids = Array.from({ length: 107 }, (_, i) => `club-player-${i}`);
 const schedule = inocentesSchedule([...ids, ADRIAN_PLAYER_ID]);
 
-describe("inocentada: one presentation change each Madrid minute", () => {
+describe("inocentada: one presentation change every three Madrid minutes", () => {
   it("starts at 08:00 Madrid on 28 December, not at midnight or before", () => {
     expect(INOCENTES_START).toBe(Date.parse("2026-12-28T07:00:00Z"));
     for (const iso of ["2026-12-27T22:59:59Z", "2026-12-27T23:00:00Z", "2026-12-28T06:59:59Z"]) {
@@ -12,13 +12,18 @@ describe("inocentada: one presentation change each Madrid minute", () => {
     }
     expect(inocentesChanges(schedule, INOCENTES_START)).toEqual(schedule.slice(0, 1));
   });
-  it("adds exactly one field per minute, accumulates changes and catches up", () => {
-    for (let minute = 0; minute < 214; minute++) {
-      const before = inocentesChanges(schedule, INOCENTES_START + minute * 60_000);
-      expect(before).toHaveLength(minute + 1);
-      expect(inocentesChanges(schedule, INOCENTES_START + minute * 60_000 + 59_999)).toEqual(before);
-      if (minute > 0) expect(before.slice(0, -1)).toEqual(inocentesChanges(schedule, INOCENTES_START + (minute - 1) * 60_000));
+  it("adds exactly one field every three minutes, accumulates changes and catches up", () => {
+    for (let interval = 0; interval < 214; interval++) {
+      const before = inocentesChanges(schedule, INOCENTES_START + interval * 180_000);
+      expect(before).toHaveLength(interval + 1);
+      expect(inocentesChanges(schedule, INOCENTES_START + interval * 180_000 + 179_999)).toEqual(before);
+      if (interval > 0) expect(before.slice(0, -1)).toEqual(inocentesChanges(schedule, INOCENTES_START + (interval - 1) * 180_000));
     }
+  });
+  it("completes all 214 changes at 18:39 Madrid", () => {
+    const completion = Date.parse("2026-12-28T18:39:00+01:00");
+    expect(inocentesChanges(schedule, completion - 1)).toHaveLength(213);
+    expect(inocentesChanges(schedule, completion)).toHaveLength(214);
   });
   it("changes BOTH fields for every person in separate minutes, using only the player reference", () => {
     expect(schedule).toHaveLength(214);

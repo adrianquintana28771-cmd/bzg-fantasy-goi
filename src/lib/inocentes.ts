@@ -29,8 +29,8 @@ export function inocentesSchedule(ids: readonly string[]): InocentesChange[] {
 
 export function inocentesChanges(schedule: readonly InocentesChange[], now: number) {
   if (now < INOCENTES_START || now >= INOCENTES_END) return [];
-  // First change at 08:00, next one at 08:01; missed minutes catch up on arrival.
-  return schedule.slice(0, Math.floor((now - INOCENTES_START) / 60_000) + 1);
+  // First change at 08:00, next one at 08:03; missed intervals catch up on arrival.
+  return schedule.slice(0, Math.floor((now - INOCENTES_START) / 180_000) + 1);
 }
 
 export function presentationName(original: string, changed: boolean) {
