@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 import { useDisplayPoints } from "@/hooks/use-display-points";
 import { useT } from "@/lib/i18n";
 import { usePhotoSource, type CardImages } from "@/lib/card-images";
@@ -98,10 +99,11 @@ export function CardPhoto({
   hat?: boolean;
 }) {
   const { src, onError } = usePhotoSource(images, pool?.club_player_id, pool?.rareza ?? "normal");
+  const { name: displayName } = usePlayerPresentation();
   return (
     <div className={cn("relative overflow-hidden", className)}>
       <PlayerPhotoBackground />
-      {src && <img src={src} onError={onError} loading="lazy" decoding="async" alt={name ?? ""} className="relative h-full w-full translate-y-[6%] object-cover object-top" />}
+      {src && <img src={src} onError={onError} loading="lazy" decoding="async" alt={displayName(pool?.club_player_id ?? pool?.id, name ?? "")} className="relative h-full w-full translate-y-[6%] object-cover object-top" />}
       {hat && <ChristmasHat className="left-1/2 -top-[8%] ml-px w-[70%] -translate-x-[62%]" />}
     </div>
   );
@@ -122,7 +124,9 @@ export function EquipoCard({
   const displayPts = useDisplayPoints();
   const t = useT();
   const template = images?.templates[pool.rareza];
-  const nombre = pool.nombre.trim().split(/\s+/).slice(0, 2).join(" ");
+  const { name: displayName } = usePlayerPresentation();
+  const fullName = displayName(pool.club_player_id ?? pool.id, pool.nombre);
+  const nombre = fullName.trim().split(/\s+/).slice(0, 2).join(" ");
   return (
     <div className={`relative aspect-[518/763] w-full overflow-hidden [container-type:inline-size] rounded-lg border bg-card ${pool.rareza === "legacy" ? "border-purple-500 ring-2 ring-purple-500" : pool.rareza === "legendario" ? "border-accent ring-2 ring-accent" : pool.rareza === "raro" ? "border-primary ring-2 ring-primary" : "border-border"} text-left text-primary-foreground`}>
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -138,7 +142,7 @@ export function EquipoCard({
         />
       </div>
       <ChristmasHat className="left-[24.7%] top-[7%] ml-px w-[23.8%] -translate-x-[62%]" />
-      <div translate="no" title={pool.nombre} style={{ fontSize: `min(10cqw, ${Math.round(150 / Math.max(nombre.length, 1) * 10) / 10}cqw)` }} className="absolute inset-x-[7%] top-[4%] overflow-hidden whitespace-nowrap font-semibold leading-tight">{nombre}</div>
+      <div translate="no" title={fullName} style={{ fontSize: `min(10cqw, ${Math.round(150 / Math.max(nombre.length, 1) * 10) / 10}cqw)` }} className="absolute inset-x-[7%] top-[4%] overflow-hidden whitespace-nowrap font-semibold leading-tight">{nombre}</div>
       <div className="absolute left-[46%] right-[5%] top-[21%] flex min-w-0 flex-col gap-[1.5cqw] bg-card p-[1cqw] text-card-foreground">
         {pool.club_teams?.nombre && <div translate="no" className="break-words text-[6.5cqw] leading-tight">{pool.club_teams.nombre}</div>}
         <div className="break-words text-[7cqw] uppercase leading-tight">{posiciones.map((p) => t(POS_SHORT_EU[p], POS_SHORT[p])).join(" · ")}</div>

@@ -7,6 +7,7 @@ import { useT, useLang } from "@/lib/i18n";
 import { BackButton } from "@/components/back-button";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 type Search = { equipo: string; jornada: number; partido: string };
 const performanceQuery = (match?: string) => queryOptions({
@@ -67,6 +68,7 @@ function PerformanceNotFound() {
 }
 
 function TeamPerformancePage() {
+  const { name } = usePlayerPresentation();
   const t = useT();
   const { td, lang } = useLang();
   const search = Route.useSearch();
@@ -144,7 +146,7 @@ function TeamPerformancePage() {
         <section className="mt-8">
           <h2 className="font-display text-2xl">{t("Beste taldeetako deituak", "Convocados de otros equipos")}</h2>
           {callUps.length ? <ul className="mt-3 divide-y divide-border">{callUps.map(p => <li key={p.id} className="py-3">
-            <span className="font-semibold" translate="no">{[p.nombre, p.apellido1, p.apellido2].filter(Boolean).join(" ")}</span>
+            <span className="font-semibold" translate="no">{name(p.id, [p.nombre, p.apellido1, p.apellido2].filter(Boolean).join(" "))}</span>
             <div className="mt-1 text-sm text-muted-foreground">{memberships(p).map(team => <span key={team.id} className="mr-4"><span translate="no">{team.nombre}</span> · {td(team.categoria)} · {td(team.sexo)}</span>)}</div>
           </li>)}</ul> : <p className="mt-3 text-sm text-muted-foreground">{t("Ez dago beste taldeetako deiturik erregistratuta.", "No hay convocados de otros equipos registrados.")}</p>}
         </section>
@@ -161,7 +163,7 @@ function TeamPerformancePage() {
               <tbody>{people.map(p => {
                 const individual = performancePercentages(counts[p.id]);
                 return <tr key={p.id} className="border-t border-border">
-                  <th scope="row" className="p-3 text-left font-semibold"><span translate="no">{[p.nombre, p.apellido1, p.apellido2].filter(Boolean).join(" ")}</span>{isCallUp(p) && <span className="mt-1 block text-xs font-normal text-primary">{t("Deitua", "Convocado/a")}</span>}</th>
+                  <th scope="row" className="p-3 text-left font-semibold"><span translate="no">{name(p.id, [p.nombre, p.apellido1, p.apellido2].filter(Boolean).join(" "))}</span>{isCallUp(p) && <span className="mt-1 block text-xs font-normal text-primary">{t("Deitua", "Convocado/a")}</span>}</th>
                   <td className="p-3 text-muted-foreground">{memberships(p).length ? memberships(p).map(team => <div key={team.id}><span translate="no">{team.nombre}</span><div className="text-xs">{td(team.categoria)} · {td(team.sexo)}</div></div>) : t("Ez dago talderik erregistratuta", "Sin equipo habitual registrado")}</td>
                   {criteria.map(c => <td key={c.id} className="p-3 text-right tabular-nums">{counts[p.id][c.id] ?? 0}</td>)}
                   <td className="p-3 text-right tabular-nums">{number(individual.shooting)}</td><td className="p-3 text-right tabular-nums">{number(individual.saves)}</td>

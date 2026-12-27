@@ -18,6 +18,7 @@ import { LangProvider, useT } from "@/lib/i18n";
 import escudoAsset from "@/assets/escudo-bzg.png.asset.json";
 import { Toaster } from "@/components/ui/sonner";
 import { GuidedTour } from "@/components/guided-tour";
+import { InocentesProvider } from "@/lib/inocentes-context";
 
 function NotFoundComponent() {
   const t = useT();
@@ -135,6 +136,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LangProvider>
         <AuthProvider>
+          <InocentesProvider>
           <div className="relative flex min-h-screen flex-col bg-background pb-24">
             <div
               aria-hidden
@@ -157,6 +159,7 @@ function RootComponent() {
           </div>
            <GuidedTour />
           <Toaster richColors position="top-center" />
+          </InocentesProvider>
         </AuthProvider>
       </LangProvider>
     </QueryClientProvider>

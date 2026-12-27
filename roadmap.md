@@ -71,3 +71,5 @@
 - [ ] Confirmar con el usuario: logros de equipo por temporada, «En racha» solo con jornadas existentes, entrenadores fuera de los logros de equipo.
 
 - [x] Código olentzero del 25/12/2026: canje único, sobre separado 2 comunes + 1 rara y tres cartas nuevas comprobadas con lovable; revelado y bloqueo sin saldo correctos, sobres habituales intactos.
+
+- [x] Inocentada 28/12/2026: un cambio visual por minuto desde las 08:00 Madrid, 214 eventos separados de nombre/foto con referencia exclusiva al jugador Adrian; gorros ocultos todo el día y restauración a las 00:00 del 29 sin recargar. 70 pruebas correctas y fichas, Equipo, Colección, Inicio, Rankings, Equipos, Temporadas y Desempeño comprobados; sin escrituras reales. Administración intacta; prueba visual admin no realizada sin sesión autorizada.

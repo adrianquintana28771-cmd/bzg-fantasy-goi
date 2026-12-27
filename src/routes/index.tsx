@@ -15,6 +15,7 @@ import { PRED_SLOTS, fetchIdealSeven } from "@/lib/ideal-seven";
 import { useHomeVisibility } from "@/hooks/use-home-visibility";
 import { PredictionCourt } from "@/components/prediction-court";
 import { useAuth } from "@/lib/auth-context";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 /** Fila de clasificación: todo el rectángulo enlaza con la ficha de jugador/a. */
 function LeaderRow({
@@ -26,11 +27,12 @@ function LeaderRow({
   rank: number;
   value: ReactNode;
 }) {
+  const { name } = usePlayerPresentation();
   const inner = (
     <>
       <span className="w-5 text-center font-display text-lg text-primary">{rank}</span>
       <div className="min-w-0 flex-1">
-        <div className="truncate font-semibold" translate="no">{p.nombre}</div>
+        <div className="truncate font-semibold" translate="no">{name(p.poolId, p.nombre)}</div>
         {p.equipo && (
           <div className="truncate text-xs text-muted-foreground" translate="no">{p.equipo}</div>
         )}

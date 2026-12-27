@@ -6,6 +6,7 @@ import { useDisplayPoints } from "@/hooks/use-display-points";
 import { useT } from "@/lib/i18n";
 import { POS_SHORT, POS_SHORT_EU } from "@/components/equipo-card";
 import type { JornadaSel } from "@/components/jornada-bar";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export function RankingLineupDialog({ user, jornada, onClose }: {
   user: { userId: string; nombre: string; banner?: string } | null;
@@ -13,6 +14,7 @@ export function RankingLineupDialog({ user, jornada, onClose }: {
   onClose: () => void;
 }) {
   const t = useT();
+  const { name } = usePlayerPresentation();
   const displayPts = useDisplayPoints();
   const number = typeof jornada === "number" ? jornada : null;
   const query = useQuery({
@@ -57,7 +59,7 @@ export function RankingLineupDialog({ user, jornada, onClose }: {
                     <span className="w-8 shrink-0 font-bold text-muted-foreground">{t(POS_SHORT_EU[row.posicion], POS_SHORT[row.posicion])}</span>
                     {row.player_id ? (
                       <Link to="/jugadores/$playerId" params={{ playerId: row.player_id }} className="min-w-0 flex-1 break-words font-semibold hover:underline" translate="no" onClick={onClose}>
-                        {row.nombre ?? row.player_id}
+                        {name(row.player_id, row.nombre ?? row.player_id)}
                       </Link>
                     ) : <span className="flex-1 text-muted-foreground">—</span>}
                     {row.player_id && <span className="shrink-0 tabular-nums">{displayPts(Number(row.puntos))} pts</span>}

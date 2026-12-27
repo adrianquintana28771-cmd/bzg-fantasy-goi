@@ -6,6 +6,14 @@ import { isChristmasTime } from "../src/components/christmas-hat";
 const at = (iso: string) => new Date(iso);
 
 describe("christmas hat window", () => {
+  it("hides hats all of 28 December 2026 and restores them at 29 December midnight Madrid", () => {
+    expect(isChristmasTime(at("2026-12-27T22:59:59Z"))).toBe(true);
+    expect(isChristmasTime(at("2026-12-27T23:00:00Z"))).toBe(false);
+    expect(isChristmasTime(at("2026-12-28T06:59:59Z"))).toBe(false);
+    expect(isChristmasTime(at("2026-12-28T22:59:59Z"))).toBe(false);
+    expect(isChristmasTime(at("2026-12-28T23:00:00Z"))).toBe(true);
+    expect(isChristmasTime(at("2027-12-28T12:00:00Z"))).toBe(true);
+  });
   it("is off until 24 dic 00:00 Madrid", () => {
     expect(isChristmasTime(at("2026-12-23T22:59:00Z"))).toBe(false); // 23 dic 23:59
   });

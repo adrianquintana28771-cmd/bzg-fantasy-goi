@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { BackButton } from "@/components/back-button";
 import { useT } from "@/lib/i18n";
 import { useDisplayPoints } from "@/hooks/use-display-points";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export const Route = createFileRoute("/temporadas")({
   head: () => ({
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/temporadas")({
       { name: "description", content: "Equipos, jugadores/as y puntos por jornada de temporadas pasadas." },
       { property: "og:title", content: "Temporadas anteriores · BZG Fantasy" },
       { property: "og:description", content: "Historial de temporadas del BZG Etxebarri en solo lectura." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,
@@ -24,6 +27,7 @@ type Row = {
 };
 
 function Page() {
+  const { name } = usePlayerPresentation();
   const t = useT();
   const fmt = useDisplayPoints();
   const seasons = useQuery({
@@ -103,7 +107,7 @@ function Page() {
                     const total = [...p.pts.values()].reduce((a, b) => a + b, 0);
                     return (
                       <tr key={pid} className="border-t border-border/50">
-                        <td className="py-1 pr-3" translate="no">{p.dorsal != null ? `${p.dorsal} · ` : ""}{p.nombre}</td>
+                        <td className="py-1 pr-3" translate="no">{p.dorsal != null ? `${p.dorsal} · ` : ""}{name(pid, p.nombre)}</td>
                         {js.map((j) => <td key={j} className="px-1 text-right tabular-nums">{p.pts.has(j) ? fmt(p.pts.get(j)) : "–"}</td>)}
                         <td className="pl-2 text-right font-semibold tabular-nums">{fmt(total)}</td>
                       </tr>

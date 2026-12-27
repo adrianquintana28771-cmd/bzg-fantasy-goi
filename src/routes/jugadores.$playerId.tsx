@@ -20,6 +20,7 @@ import { useAuth } from "@/lib/auth-context";
 import { DISPLAY_BONUS, fetchAllRows, fetchPoolPlayer, fetchTeams, round2, type Tramo } from "@/lib/club-data";
 import { buildPlayerChartRows, type PlayerChartRow } from "@/lib/player-chart";
 import { useCardImages, usePhotoSource } from "@/lib/card-images";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 import { auditPlayer, type AuditType } from "@/lib/score-audit";
 import { fetchBonusByMatch } from "@/lib/score-audit-data";
 import { ChristmasHat } from "@/components/christmas-hat";
@@ -69,6 +70,7 @@ type ActionRow = {
 type JStat = { jornada: number; puntos: number; estado: PlayerEstado };
 
 function Jugador() {
+  const { name, nameChanged } = usePlayerPresentation();
   const displayPts = useDisplayPoints();
   const t = useT();
   const { lang } = useLang();
@@ -244,7 +246,7 @@ function Jugador() {
               <img
                 src={photo}
                 onError={photoError}
-                alt={`${player.club?.nombre ?? player.nombre} ${player.club?.apellido1 ?? ""}`.trim()}
+                alt={name(player.club_player_id ?? player.id, `${player.club?.nombre ?? player.nombre} ${player.club?.apellido1 ?? ""}`.trim())}
                 className="relative h-full w-full translate-y-[6%] object-cover object-top"
                 loading="eager"
               />
@@ -262,9 +264,9 @@ function Jugador() {
 
         <div className="mt-4 text-center">
           <h1 translate="no" className="font-display text-2xl leading-tight sm:text-3xl">
-            {player.club?.nombre ?? player.nombre}
+            {name(player.club_player_id ?? player.id, player.club?.nombre ?? player.nombre)}
           </h1>
-          {(player.club?.apellido1 || player.club?.apellido2) && (
+          {!nameChanged(player.club_player_id ?? player.id) && (player.club?.apellido1 || player.club?.apellido2) && (
             <p translate="no" className="text-sm text-muted-foreground">
               {[player.club?.apellido1, player.club?.apellido2].filter(Boolean).join(" ")}
             </p>

@@ -7,6 +7,7 @@ import { ArrowLeft, BarChart3 } from "lucide-react";
 import { POSITION_LABEL, POSITION_LABEL_EU, type Category } from "@/lib/fantasy/types";
 import { useT, useLang } from "@/lib/i18n";
 import { fetchAllRows, fetchPool, fetchPointsByPlayer, fetchTeams, round2 } from "@/lib/club-data";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export const Route = createFileRoute("/equipos/$teamId")({
   head: ({ params }) => {
@@ -33,6 +34,7 @@ export const Route = createFileRoute("/equipos/$teamId")({
 });
 
 function EquipoDetalle() {
+  const { name } = usePlayerPresentation();
   const displayPts = useDisplayPoints();
   const t = useT();
   const { lang } = useLang();
@@ -146,7 +148,7 @@ function EquipoDetalle() {
                 className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 shadow-card transition hover:shadow-elevated"
               >
                 <div translate="no" className="min-w-0 flex-1 truncate font-semibold">
-                  {p.nombre}
+                  {name(p.club_player_id ?? p.id, p.nombre)}
                 </div>
                 {posicionesDe(p.club_player_id) && (
                   <div className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
@@ -171,7 +173,7 @@ function EquipoDetalle() {
             <span className="w-6 text-center font-display text-lg text-muted-foreground">{i + 1}</span>
             <div className="min-w-0 flex-1">
               <div translate="no" className="truncate font-semibold">
-                {p.nombre}
+                {name(p.club_player_id ?? p.id, p.nombre)}
               </div>
               <div className="text-xs text-muted-foreground">
                 {posicionesDe(p.club_player_id) || POS_LABEL[p.posicion as keyof typeof POS_LABEL] || p.posicion}

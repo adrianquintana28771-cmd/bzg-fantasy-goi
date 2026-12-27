@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/club-data";
 import { signCardImagePaths } from "@/lib/card-images.functions";
 import { useAuth } from "@/lib/auth-context";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export const CARD_BUCKET = "player-card-images";
 export type Rareza = "normal" | "raro" | "legendario" | "legacy";
@@ -78,10 +79,12 @@ export async function fetchCardImages(): Promise<CardImages> {
 
 /** Failed URLs are skipped immediately, then common photo, then the existing placeholder. */
 export function usePhotoSource(ci: CardImages | undefined, id: string | null | undefined, rz: Rareza) {
+  const { photoId } = usePlayerPresentation();
+  const visibleId = id ? photoId(id) : id;
   const [failed, setFailed] = useState<string[]>([]);
-  const sources = id ? [...new Set([
-    ...(ci?.alternatives?.[id]?.[rz] ?? [ci?.photos[id]?.[rz]]),
-    ...(ci?.alternatives?.[id]?.normal ?? [ci?.photos[id]?.normal]),
+  const sources = visibleId ? [...new Set([
+    ...(ci?.alternatives?.[visibleId]?.[rz] ?? [ci?.photos[visibleId]?.[rz]]),
+    ...(ci?.alternatives?.[visibleId]?.normal ?? [ci?.photos[visibleId]?.normal]),
   ].filter((u): u is string => Boolean(u)))] : [];
   const src = sources.find((u) => !failed.includes(u));
   return { src, onError: () => { if (src) setFailed((previous) => [...previous, src]); } };

@@ -10,6 +10,7 @@ import { CATEGORY_LABEL, CATEGORY_LABEL_EU } from "@/lib/fantasy/types";
 import { EquipoCard, type PoolRow, type Rareza, type Posicion } from "@/components/equipo-card";
 import { useCardImages, usePhotoSource } from "@/lib/card-images";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export const Route = createFileRoute("/coleccion")({
   head: () => {
@@ -37,6 +38,7 @@ type Row = {
 };
 
 function Coleccion() {
+  const { name } = usePlayerPresentation();
   const t = useT();
   const { lang } = useLang();
   const CAT = lang === "eu" ? CATEGORY_LABEL_EU : CATEGORY_LABEL;
@@ -143,7 +145,7 @@ function Coleccion() {
           return (
             <section key={g.key} className="rounded-2xl border border-border bg-card p-3 shadow-card">
               <h2 translate="no" className="text-sm font-semibold">
-                {[c?.nombre ?? g.row.nombre, c?.apellido1, c?.apellido2].filter(Boolean).join(" ")}
+                {name(g.row.club_player_id ?? g.row.id, [c?.nombre ?? g.row.nombre, c?.apellido1, c?.apellido2].filter(Boolean).join(" "))}
               </h2>
               <p className="text-xs text-muted-foreground"><span translate="no">{g.team.nombre}</span>{c?.dorsal != null && ` · #${c.dorsal}`}</p>
               <div className={`mt-2 grid gap-2 ${legacyOn ? "grid-cols-4" : "grid-cols-3"}`}>
@@ -174,7 +176,7 @@ function Coleccion() {
 
       <Dialog open={!!big} onOpenChange={(o) => !o && setBig(null)}>
         <DialogContent className="max-w-sm">
-          <DialogTitle className="sr-only">{big?.nombre}</DialogTitle>
+          <DialogTitle className="sr-only">{name(big?.club_player_id ?? big?.id, big?.nombre ?? "")}</DialogTitle>
           {big && (
             <div className="relative">
               <EquipoCard pool={big} images={images.data} posiciones={[big.posicion]} puntos={0} />
@@ -185,7 +187,7 @@ function Coleccion() {
       </Dialog>
       <Dialog open={!!photo} onOpenChange={(o) => !o && setPhoto(null)}>
         <DialogContent className="max-w-md">
-          <DialogTitle className="sr-only">{photo?.nombre}</DialogTitle>
+          <DialogTitle className="sr-only">{name(photo?.club_player_id ?? photo?.id, photo?.nombre ?? "")}</DialogTitle>
           {photo && <BigPhoto pool={photo} />}
         </DialogContent>
       </Dialog>
@@ -194,9 +196,10 @@ function Coleccion() {
 }
 
 function BigPhoto({ pool }: { pool: PoolRow }) {
+  const { name } = usePlayerPresentation();
   const images = useCardImages();
   const { src, onError } = usePhotoSource(images.data, pool.club_player_id, pool.rareza);
-  return src ? <img src={src} onError={onError} alt={pool.nombre} className="max-h-[80vh] w-full rounded-lg object-contain" /> : null;
+  return src ? <img src={src} onError={onError} alt={name(pool.club_player_id ?? pool.id, pool.nombre)} className="max-h-[80vh] w-full rounded-lg object-contain" /> : null;
 }
 
 function Sel({ value, onChange, label, children }: { value: string; onChange: (v: string) => void; label: string; children: React.ReactNode }) {

@@ -15,6 +15,7 @@ import { useDisplayPoints } from "@/hooks/use-display-points";
 import { useT, useTd, useLang } from "@/lib/i18n";
 import { CATEGORY_LABEL, CATEGORY_LABEL_EU } from "@/lib/fantasy/types";
 import { useCardImages } from "@/lib/card-images";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 import { Button } from "@/components/ui/button";
 import { fetchAllRows, round2 } from "@/lib/club-data";
 import { userRankingSummary } from "@/lib/user-ranking-summary";
@@ -193,6 +194,7 @@ function PlantillaPage() {
 }
 
 function Inner({ userId }: { userId: string }) {
+  const { name } = usePlayerPresentation();
   const displayPts = useDisplayPoints();
   const t = useT();
   const td = useTd();
@@ -803,7 +805,7 @@ function Inner({ userId }: { userId: string }) {
                     translate={c ? "no" : undefined}
                     className="max-w-[90px] truncate rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white"
                   >
-                    {c ? c.pool.nombre : t(POS_LABEL[slot], POS_LABEL_ES[slot])}
+                    {c ? name(c.pool.club_player_id ?? c.pool.id, c.pool.nombre) : t(POS_LABEL[slot], POS_LABEL_ES[slot])}
                   </div>
                   {c && (
                     <div className="rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-bold">
@@ -867,7 +869,7 @@ function Inner({ userId }: { userId: string }) {
                         className="flex items-center justify-between gap-1 rounded-md bg-secondary px-2 py-1 text-[11px]"
                       >
                         <span className="truncate">
-                          <span className="font-bold">{t(POS_SHORT_EU[p.slot], POS_SHORT[p.slot])}</span> <span translate="no">{p.nombre}</span>
+                          <span className="font-bold">{t(POS_SHORT_EU[p.slot], POS_SHORT[p.slot])}</span> <span translate="no">{name(p.id, p.nombre)}</span>
                         </span>
                         <PuntosRareza
                           base={p.base}

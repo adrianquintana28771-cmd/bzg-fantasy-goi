@@ -4,6 +4,7 @@ import { CardPhoto, POS_SHORT, POS_SHORT_EU, type PoolRow } from "@/components/e
 import { useCardImages } from "@/lib/card-images";
 import { PRED_SLOTS, SLOT_LABEL, type PredSlot } from "@/lib/ideal-seven";
 import { useT } from "@/lib/i18n";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 /** Same slot coordinates as the Equipo court. */
 const SLOT_XY: Record<PredSlot, { x: number; y: number }> = {
@@ -32,6 +33,7 @@ export function PredictionCourt({
 }) {
   const t = useT();
   const images = useCardImages();
+  const { name } = usePlayerPresentation();
   return (
     <div className="relative w-full [container-type:inline-size]" style={{ aspectRatio: "1 / 1.25" }}>
       <img src={campoAsset.url} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
@@ -70,7 +72,7 @@ export function PredictionCourt({
               </div>
               </div>
               <div translate={id ? "no" : undefined} className="max-w-[22cqw] truncate rounded bg-black/60 px-[1.5cqw] py-[0.5cqw] text-[2.8cqw] font-semibold text-white">
-                {id ? names.get(id) : t(...SLOT_LABEL[slot])}
+                {id ? name(id, names.get(id) ?? "") : t(...SLOT_LABEL[slot])}
               </div>
               {points?.[slot] && (
                 <div className="rounded bg-black/60 px-[1.5cqw] py-[0.5cqw] text-[2.8cqw] font-bold text-white">{points[slot]}</div>
