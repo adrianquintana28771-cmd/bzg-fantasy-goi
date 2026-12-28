@@ -3,7 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchAllRows } from "@/lib/club-data";
-import { inocentesChanges, inocentesSchedule, isInocentesAdminPath, isInocentesDay, presentationName, presentationPhotoId } from "@/lib/inocentes";
+import { inocentesChanges, inocentesSchedule, isInocentesExcludedPath, isInocentesDay, presentationName, presentationPhotoId } from "@/lib/inocentes";
 
 type Presentation = {
   now: number | null;
@@ -36,7 +36,7 @@ export function InocentesProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   const pathname = useRouterState({ select: state => state.location.pathname });
-  const enabled = now !== null && isInocentesDay(now) && !isInocentesAdminPath(pathname);
+  const enabled = now !== null && isInocentesDay(now) && !isInocentesExcludedPath(pathname);
   const roster = useQuery({
     queryKey: ["inocentes-presentation-roster"],
     enabled,

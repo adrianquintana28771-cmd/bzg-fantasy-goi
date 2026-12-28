@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { ADRIAN_PLAYER_ID, ADRIAN_PLAYER_NAME, INOCENTES_START, INOCENTES_END, inocentesSchedule, inocentesChanges, isInocentesDay, presentationName, presentationPhotoId, isInocentesAdminPath } from "../src/lib/inocentes";
+import { ADRIAN_PLAYER_ID, ADRIAN_PLAYER_NAME, INOCENTES_START, INOCENTES_END, inocentesSchedule, inocentesChanges, isInocentesDay, presentationName, presentationPhotoId, isInocentesAdminPath, isInocentesExcludedPath } from "../src/lib/inocentes";
 
 const ids = Array.from({ length: 107 }, (_, i) => `club-player-${i}`);
 const schedule = inocentesSchedule([...ids, ADRIAN_PLAYER_ID]);
@@ -57,6 +57,12 @@ describe("inocentada: one presentation change every three Madrid minutes", () =>
     expect(isInocentesDay(INOCENTES_START - 1)).toBe(true);
     expect(isInocentesDay(INOCENTES_END - 1)).toBe(true);
     expect(isInocentesDay(INOCENTES_END)).toBe(false);
+  });
+  it("does not disguise Desempeño pages", () => {
+    expect(isInocentesExcludedPath("/desempeno-equipo")).toBe(true);
+    expect(isInocentesExcludedPath("/desempeno-equipo/")).toBe(true);
+    expect(isInocentesExcludedPath("/admin/desempeno")).toBe(true);
+    expect(isInocentesExcludedPath("/rankings")).toBe(false);
   });
   it("does not disguise admin pages or change original data", () => {
     expect(isInocentesAdminPath("/admin")).toBe(true);

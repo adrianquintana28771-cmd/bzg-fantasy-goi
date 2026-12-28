@@ -44,3 +44,7 @@ export function presentationPhotoId(original: string, changed: boolean) {
 export function isInocentesAdminPath(pathname: string) {
   return pathname === "/admin" || pathname.startsWith("/admin/");
 }
+
+export function isInocentesExcludedPath(pathname: string) {
+  return isInocentesAdminPath(pathname) || pathname === "/desempeno-equipo" || pathname.startsWith("/desempeno-equipo/");
+}

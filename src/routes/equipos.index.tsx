@@ -6,6 +6,7 @@ import { CATEGORY_LABEL, CATEGORY_LABEL_EU, type Category } from "@/lib/fantasy/
 import { useT, useLang } from "@/lib/i18n";
 import { fetchPool, fetchPointsByPlayer, fetchTeams, round2 } from "@/lib/club-data";
 import { Users, BarChart3 } from "lucide-react";
+import { usePlayerPresentation } from "@/lib/inocentes-context";
 
 export const Route = createFileRoute("/equipos/")({
   head: () => {
@@ -37,6 +38,7 @@ function Equipos() {
   const t = useT();
   const { lang } = useLang();
   const CAT_LABEL = lang === "eu" ? CATEGORY_LABEL_EU : CATEGORY_LABEL;
+  const { name } = usePlayerPresentation();
   const q = useQuery({
     queryKey: ["club-equipos"],
     queryFn: async () => {
@@ -119,7 +121,7 @@ function Equipos() {
                           .filter((p) => p.team_id === team.id && p.club?.es_entrenador)
                           .map((c) => (
                             <div key={c.id} className="text-xs">
-                              {t("Entrenatzailea", "Entrenador/a")}: <span translate="no">{c.nombre}</span>
+                              {t("Entrenatzailea", "Entrenador/a")}: <span translate="no">{name(c.club_player_id ?? c.id, c.nombre)}</span>
                             </div>
                           ))}
                       </div>
