@@ -1,6 +1,7 @@
 import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { createGeoBlockedResponse, isCountryBlocked } from "./lib/geo-block";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -18,7 +19,14 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
   }
 });
 
+const geoBlockMiddleware = createMiddleware().server(async ({ next, request }) => {
+  if (isCountryBlocked(request)) {
+    return createGeoBlockedResponse(request);
+  }
+  return next();
+});
+
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware],
+  requestMiddleware: [errorMiddleware, geoBlockMiddleware],
 }));
