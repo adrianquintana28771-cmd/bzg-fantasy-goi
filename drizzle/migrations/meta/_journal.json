@@ -435,6 +435,13 @@
       "when": 1798194287447,
       "tag": "0061_olentzero_special_pack",
       "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1798458630771,
+      "tag": "0062_inocentes_special_pack",
+      "breakpoints": true
     }
   ]
 }

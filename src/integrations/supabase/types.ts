@@ -1404,6 +1404,7 @@ export type Database = {
         Row: {
           mision_starts: NonNullable<Json>
           sobres: number
+          sobres_inocente: number
           sobres_olentzero: number
           sobres_premium: number
           updated_at: string
@@ -1413,6 +1414,7 @@ export type Database = {
         Insert: {
           mision_starts?: NonNullable<Json>
           sobres?: number
+          sobres_inocente?: number
           sobres_olentzero?: number
           sobres_premium?: number
           updated_at?: string
@@ -1421,6 +1423,7 @@ export type Database = {
         Update: {
           mision_starts?: NonNullable<Json>
           sobres?: number
+          sobres_inocente?: number
           sobres_olentzero?: number
           sobres_premium?: number
           updated_at?: string

@@ -218,13 +218,14 @@ function Inner({ userId }: { userId: string }) {
     queryFn: async () => {
       const { data } = await supabase
         .from("user_wallet")
-        .select("sobres, sobres_premium, sobres_olentzero")
+        .select("sobres, sobres_premium, sobres_olentzero, sobres_inocente")
         .eq("user_id", userId)
         .maybeSingle();
       return {
         sobres: data?.sobres ?? 0,
         premium: (data as { sobres_premium?: number } | null)?.sobres_premium ?? 0,
         olentzero: data?.sobres_olentzero ?? 0,
+        inocente: data?.sobres_inocente ?? 0,
       };
     },
   });
@@ -551,7 +552,7 @@ function Inner({ userId }: { userId: string }) {
   }, [sobreAbriendo, sobreRevelado]);
 
   const openSobreMut = useMutation({
-    mutationFn: async (tipo: "normal" | "premium" | "olentzero") => {
+    mutationFn: async (tipo: "normal" | "premium" | "olentzero" | "inocente") => {
       const { data, error } = await (
         supabase.rpc as unknown as (
           f: string,
@@ -577,10 +578,12 @@ function Inner({ userId }: { userId: string }) {
       }));
     },
     onSuccess: async (data, tipo) => {
-      qc.setQueryData<{ sobres: number; premium: number; olentzero?: number }>(["wallet", userId], (w) =>
+      qc.setQueryData<{ sobres: number; premium: number; olentzero?: number; inocente?: number }>(["wallet", userId], (w) =>
         w
           ? tipo === "olentzero"
             ? { ...w, olentzero: Math.max(0, (w.olentzero ?? 0) - 1) }
+            : tipo === "inocente"
+            ? { ...w, inocente: Math.max(0, (w.inocente ?? 0) - 1) }
             : tipo === "premium"
             ? { ...w, premium: Math.max(0, w.premium - 1) }
             : { ...w, sobres: Math.max(0, w.sobres - 1) }
@@ -602,7 +605,7 @@ function Inner({ userId }: { userId: string }) {
     },
   });
 
-  function abrirSobre(tipo: "normal" | "premium" | "olentzero") {
+  function abrirSobre(tipo: "normal" | "premium" | "olentzero" | "inocente") {
     // A synchronous guard also blocks clicks before React updates the buttons.
     if (sobreBusy.current) return;
     sobreBusy.current = true;
@@ -736,6 +739,17 @@ function Inner({ userId }: { userId: string }) {
           >
             <Package className="shrink-0 text-primary" />
             <span>{t("Olentzeroren gutunazala", "Sobre del Olentzero")}</span>
+          </Button>
+        )}
+        {(wallet.data?.inocente ?? 0) > 0 && (
+          <Button
+            variant="outline"
+            onClick={() => abrirSobre("inocente")}
+            disabled={sobreAbriendo || openSobreMut.isPending}
+            className="col-span-2 h-auto min-h-14 gap-2 whitespace-normal border-primary bg-card p-3 text-card-foreground"
+          >
+            <Package className="shrink-0 text-primary" />
+            <span>{t("Inozentzen gutunazala", "Sobre de los Inocentes")}</span>
           </Button>
         )}
       </section>
